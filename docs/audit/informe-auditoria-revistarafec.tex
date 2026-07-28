@@ -102,7 +102,7 @@
 
 El lloc \url{https://revistarafec.com/} --- revista acadèmica en línia sobre història social i cultural dels Països Catalans --- presenta \textbf{deficiències crítiques} que afecten la confiança de l'usuari (avís de ``No és segur'' al navegador), la indexació, la seguretat i la percepció editorial.
 
-S'han identificat \textbf{32 incidències documentades} (AUD-001 a AUD-032), distribuïdes així:
+S'han identificat \textbf{32 incidències documentades} (AUD-001 a AUD-032), amb \textbf{138 accions correctores concretes} que cal executar abans de considerar el lloc en condicions acceptables. Distribució per gravetat:
 
 \begin{center}
 \begin{tabular}{@{}lrr@{}}
@@ -113,6 +113,8 @@ Crítica & 4 & 12,5\% \\
 Alta & 9 & 28,1\% \\
 Mitjana & 12 & 37,5\% \\
 Baixa & 7 & 21,9\% \\
+\midrule
+\textbf{Accions correctores totals} & \multicolumn{2}{r}{\textbf{138 tasques documentades}} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -129,263 +131,8 @@ Les tres àrees més greus són: \textbf{(1)} transport no segur i contingut mix
   \item Contrast amb bones pràctiques OWASP, WCAG 2.2, Google Search Essentials i estàndards editorials.
 \end{itemize}
 
-\chapter{Seguretat i confiança (HTTPS / SSL)}
-
-\issue{AUD-001}{SevCrit}{CRÍTICA}{Seguretat}{
-\textbf{Descripció.} El domini \texttt{http://revistarafec.com/} respon amb \texttt{HTTP/1.1 200 OK} sense redirecció permanent cap a HTTPS. El navegador mostra ``No és segur'' quan l'usuari accedeix per HTTP o quan hi ha recursos actius en HTTP dins d'una pàgina HTTPS.
-
-\textbf{Evidència.} Capçalera \texttt{curl -I http://revistarafec.com/}: estat 200, sense \texttt{Location: https://...}. Captura \texttt{02-home-http-browser-bar.png}.
-
-\textbf{Impacte.} Pèrdua de confiança editorial, risc d'atacs Man-in-the-Middle, penalització SEO, bloqueig de funcionalitats modernes del navegador.
-
-\textbf{Recomanació.} Forçar redirecció 301 HTTP$\rightarrow$HTTPS a nivell de servidor (Apache/LiteSpeed) i activar HSTS (\texttt{Strict-Transport-Security}).
-}
-
-\issue{AUD-002}{SevCrit}{CRÍTICA}{Seguretat}{
-\textbf{Descripció.} Contingut mixt: la pàgina HTTPS carrega múltiples recursos per \texttt{http://} (mínim 8 instàncies detectades a la portada).
-
-\textbf{Evidència.} Fonts Cardo i Roboto:
-\begin{lstlisting}
-src:url('http://revistarafec.com/wp-content/uploads/fonts/...')
-\end{lstlisting}
-Logotip wordmark:
-\begin{lstlisting}
-src="http://revistarafec.com/wp-content/uploads/2025/12/Diseno-sin-titulo-2-edited-1.png"
-\end{lstlisting}
-Enllaços del submenú ``Seccions'' apunten a \texttt{http://revistarafec.com/category/...}.
-
-\textbf{Impacte.} El navegador pot bloquejar fonts/imatges, mostrar avisos de seguretat, degradar la tipografia i transmetre descura editorial.
-
-\textbf{Recomanació.} Reconfigurar \texttt{WordPress Address (URL)} i \texttt{Site Address (URL)} en HTTPS; executar migració de URLs a la base de dades; revisar Elementor i mitjans.
-}
-
-\issue{AUD-003}{SevHigh}{ALTA}{Seguretat}{
-\textbf{Descripció.} Absència de capçalera \texttt{Strict-Transport-Security (HSTS)} a les respostes HTTPS analitzades de la portada.
-
-\textbf{Impacte.} Usuaris reincidents poden continuar sent vulnerables a downgrade attacks.
-
-\textbf{Recomanació.} Afegir \texttt{Strict-Transport-Security: max-age=31536000; includeSubDomains; preload} després de stabilizar HTTPS.
-}
-
-\issue{AUD-004}{SevHigh}{ALTA}{Seguretat}{
-\textbf{Descripció.} Exposició de versió de PHP via \texttt{X-Powered-By: PHP/7.4.33}. PHP 7.4 va arribar al final de vida (EOL) el novembre de 2022 i no rep pegats de seguretat.
-
-\textbf{Impacte.} Facilita l'escaneig automatitzat d' vulnerabilitats conegudes; risc real d'explotació en WordPress desactualitzat.
-
-\textbf{Recomanació.} Actualitzar a PHP 8.2/8.3, eliminar la capçalera \texttt{X-Powered-By} a la configuració del servidor.
-}
-
-\issue{AUD-005}{SevHigh}{ALTA}{Seguretat}{
-\textbf{Descripció.} Fingerprinting del CMS: meta \texttt{generator} revela ``WordPress 7.0.2'' i ``Elementor 3.34.2''. La versió ``7.0.2'' no correspon a cap llançament oficial conegut de WordPress (anomalia que suggereix manipulació, fork o error de desplegament).
-
-\textbf{Impacte.} Orienta atacants cap a exploits específics; indica possible mala gestió d'actualitzacions.
-
-\textbf{Recomanació.} Actualitzar WordPress a versió estable suportada; eliminar meta generators; mantenir plugins al dia.
-}
-
-\issue{AUD-006}{SevMed}{MITJANA}{Seguretat}{
-\textbf{Descripció.} \texttt{/wp-login.php} accessible públicament (200 OK). Pantalla d'inici de sessió estàndard de WordPress.
-
-\textbf{Evidència.} Captura \texttt{05-wp-login.png}.
-
-\textbf{Impacte.} Vector d'atacs per força bruta i credential stuffing contra comptes administratius.
-
-\textbf{Recomanació.} Limitar per IP, afegir 2FA, canviar URL d'accés, implementar rate limiting (Wordfence, fail2ban).
-}
-
-\issue{AUD-007}{SevMed}{MITJANA}{Seguretat}{
-\textbf{Descripció.} \texttt{/xmlrpc.php} actiu (respon \texttt{Allow: POST}). Vector històric d'atacs DDoS amplificats i brute force contra WordPress.
-
-\textbf{Recomanació.} Desactivar xmlrpc si no és necessari (Jetpack, apps mòbils legacy).
-}
-
-\issue{AUD-008}{SevMed}{MITJANA}{Seguretat}{
-\textbf{Descripció.} API REST \texttt{/wp-json/} pública (200 OK, \texttt{Allow: GET}). Permet enumeració de tipus de contingut, pàgines i metadades del lloc.
-
-\textbf{Impacte.} Superfície d'atac ampliada; filtració d'estructura interna.
-
-\textbf{Recomanació.} Restringir endpoints sensibles; desactivar enumeració d'usuaris si està activa; aplicar autenticació per operacions d'escriptura.
-}
-
-\issue{AUD-009}{SevMed}{MITJANA}{Seguretat}{
-\textbf{Descripció.} Capçaleres de seguretat inconsistents: \texttt{wp-login.php} inclou \texttt{X-Frame-Options} i \texttt{CSP frame-ancestors}, però la portada pública no inclou \texttt{X-Content-Type-Options}, \texttt{X-Frame-Options} ni \texttt{Content-Security-Policy}.
-
-\textbf{Recomanació.} Uniformitzar capçaleres de seguretat a tot el lloc via servidor o plugin WAF.
-}
-
-\chapter{Fiabilitat, disponibilitat i errors}
-
-\issue{AUD-010}{SevCrit}{CRÍTICA}{Fiabilitat}{
-\textbf{Descripció.} El mapa del lloc \texttt{/wp-sitemap.xml} retorna error de servidor (HTTP 500) o no finalitza la càrrega dins del timeout d'auditoria (45s).
-
-\textbf{Evidència.} \texttt{curl} i navegador: error intern. Captura \texttt{06-sitemap-error.png}.
-
-\textbf{Impacte.} Google i altres cercadors no poden descobrir correctament totes les URLs; SEO severament afectat.
-
-\textbf{Recomanació.} Depurar logs LiteSpeed/PHP; regenerar sitemap; verificar plugins SEO.
-}
-
-\issue{AUD-011}{SevHigh}{ALTA}{Fiabilitat}{
-\textbf{Descripció.} \texttt{/sitemap.xml} també retorna HTTP 500.
-
-\textbf{Impacte.} Redundància de fallada en descobriment d'URLs.
-}
-
-\issue{AUD-012}{SevHigh}{ALTA}{Fiabilitat}{
-\textbf{Descripció.} \texttt{robots.txt} declara \texttt{Sitemap: https://revistarafec.com/wp-sitemap.xml}, però aquest recurs falla (AUD-010). Contradicció entre instrucció per a robots i disponibilitat real.
-
-\textbf{Evidència.}
-\begin{lstlisting}
-Sitemap: https://revistarafec.com/wp-sitemap.xml
-Disallow: /wp-admin/
-\end{lstlisting}
-}
-
-\issue{AUD-013}{SevHigh}{ALTA}{Compliment legal}{
-\textbf{Descripció.} Pàgines legals estàndard no disponibles: \texttt{/avis-legal/} i \texttt{/privacitat/} retornen HTTP 404.
-
-\textbf{Evidència.} Captura \texttt{04-avis-legal-404.png}. El peu de pàgina enllaça text legal però les rutes catalanes esperades no existeixen.
-
-\textbf{Impacte.} Risc de no compliment RGPD/LOPDGDD; manca de transparència per a usuaris i col·laboradors.
-
-\textbf{Recomanació.} Publicar avís legal, política de privacitat i política de galetes en URLs coherents (\texttt{/avis-legal}, \texttt{/privacitat}, \texttt{/galetes}).
-}
-
-\issue{AUD-014}{SevMed}{MITJANA}{Fiabilitat}{
-\textbf{Descripció.} No s'ha detectat política de galetes accessible a \texttt{/galetes/} ni banner de consentiment visible a la captura de portada.
-
-\textbf{Impacte.} Possible incompliment ePrivacy/RGPD si s'utilitzen galetes no tècniques (analytics, embeds).
-}
-
-\chapter{Arquitectura d'informació i estructura de URLs}
-
-\issue{AUD-015}{SevCrit}{CRÍTICA}{Estructura}{
-\textbf{Descripció.} URLs d'articles amb estructura \texttt{/títol-de-larticle/nom-de-lautor/} en lloc d'un patró editorial semàntic (\texttt{/articles/slug/} o \texttt{/numero/01/slug/}).
-
-\textbf{Exemple.}
-\begin{lstlisting}
-https://revistarafec.com/la-tensio-migratoria-explica-la-societat-catalana/miquel-hernandez-valles/
-\end{lstlisting}
-\textbf{Evidència.} Captura \texttt{03-articulo-url-estructura.png}.
-
-\textbf{Impacte.} URLs fràgils si canvia l'autor; difícil compartir i citar; SEO subòptim; no reflecteix jerarquia de revista (números, seccions).
-
-\textbf{Recomanació.} Migrar a permalinks estables deslligats de l'autor; implementar taxonomia ``Número'' + ``Secció''.
-}
-
-\issue{AUD-016}{SevHigh}{ALTA}{Estructura}{
-\textbf{Descripció.} Seccions editorials enllaçades com a \texttt{/category/slug/} (taxonomia WordPress genèrica) amb URLs en HTTP al menú desplegable.
-
-\textbf{Impacte.} Percepció de blog personal vs revista acadèmica; enllaços insegurs (AUD-002).
-}
-
-\issue{AUD-017}{SevMed}{MITJANA}{Estructura}{
-\textbf{Descripció.} Inconsistència de slugs: \texttt{/contacte-amb-nosaltres/} vs convenció catalana \texttt{/contacte/}; \texttt{/sobre-el-projecte/} OK però sense paràmetres de versió/número.
-
-\textbf{Impacte.} Enllaços difícils de memoritzar; problemes en campanyes i material imprès.
-}
-
-\issue{AUD-018}{SevMed}{MITJANA}{Contingut}{
-\textbf{Descripció.} La portada mostra només \textbf{4 articles} destacats. El número 1 de la revista conté almenys \textbf{9 articles} segons l'inventari migrat al nou projecte. Cinc obres no apareixen a l'entrada principal.
-
-\textbf{Impacte.} Contingut editorial amagat; percepció de revista incompleta.
-
-\textbf{Recomanació.} Pàgina de índex complet per número; llistat d'articles paginat.
-}
-
-\issue{AUD-019}{SevMed}{MITJANA}{Estructura}{
-\textbf{Descripció.} Ausència d'índex d'autors estructurat (\texttt{/autors/} existeix com a pàgina però sense arquitectura clara d'autor profile SEO-friendly verificada en aquest informe).
-
-\textbf{Recomanació.} Pàgines d'autor amb biografia, ORCID, llistat d'obres.
-}
-
-\issue{AUD-020}{SevLow}{BAIXA}{Estructura}{
-\textbf{Descripció.} Enllaços \texttt{rel=shortlink} i \texttt{?p=ID} encara exposats a capçaleres \texttt{Link}, duplicant URLs canòniques.
-
-\textbf{Impacte.} Dilució de senyal SEO canònic.
-}
-
-\chapter{Estètica, identitat de marca i experiència d'usuari}
-
-\screenshot{screenshots/01-home-https.png}{Portada actual: llistat de posts WordPress sense hero editorial ni jerarquia visual clara.}
-
-\issue{AUD-021}{SevHigh}{ALTA}{Estètica}{
-\textbf{Descripció.} Identitat visual no professional: logotip principal és una foto WhatsApp (\texttt{WhatsApp-Image-2025-12-16...jpeg}, 2048$\times$2048) servida com a \texttt{custom-logo} i favicon.
-
-\textbf{Impacte.} Percepció amateur; incoherència amb publicació acadèmica de referència.
-
-\textbf{Recomanació.} Logotip vectorial/wordmark en SVG/PNG optimitzat; favicon dedicat.
-}
-
-\issue{AUD-022}{SevHigh}{ALTA}{Estètica}{
-\textbf{Descripció.} Wordmark ``ràfec'' en minúscules (\texttt{Diseno-sin-titulo-2-edited-1.png}) carregat per HTTP, amb qualitat de disseny genèric (Canva/template).
-
-\textbf{Impacte.} Marca inconsistent (``Ràfec'', ``ràfec'', ``ràfec'' al footer).
-}
-
-\issue{AUD-023}{SevMed}{MITJANA}{Estètica}{
-\textbf{Descripció.} Portades d'articles són fotografies WhatsApp sense tratamiento gràfic editorial uniforme (\texttt{WhatsApp-Image-2026-07-25...jpeg}, 1918px).
-
-\textbf{Impacte.} Aspecte irregular entre articles; pes excessiu de pàgina.
-}
-
-\issue{AUD-024}{SevMed}{MITJANA}{UX}{
-\textbf{Descripció.} Tema base \texttt{Twenty Twenty-Five} + Elementor sense sistema de disseny coherent: tipografies mixtes (Manrope, Fira Code, Cardo, Roboto), colors de submenú (\texttt{\#b7b58f}) poc contrastats.
-
-\textbf{Evidència.} Captura mòbil \texttt{07-movil-home.png}.
-}
-
-\issue{AUD-025}{SevMed}{MITJANA}{UX}{
-\textbf{Descripció.} Portada sense hero institucional: no comunica tagline editorial, accés al PDF del número, ni crida a la col·laboració de forma prominent.
-
-\textbf{Impacte.} Alta taxa de rebots; visitants no entenen el valor de la revista en $<$5 segons.
-}
-
-\issue{AUD-026}{SevLow}{BAIXA}{Estètica}{
-\textbf{Descripció.} Peu de pàgina amb copyright ``© 2025'' mentre articles publicats daten de juliol 2026.
-
-\textbf{Impacte.} Sensació de web abandonada o desactualitzada.
-}
-
-\issue{AUD-027}{SevLow}{BAIXA}{Accessibilitat}{
-\textbf{Descripció.} Atribut \texttt{alt} de imatges en majúscules completes (ex.: ``LA TENSIÓ MIGRATÒRIA...''), repetint el títol visualment i empitjorant l'experiència de lectors de pantalla.
-
-\textbf{Recomanació.} \texttt{alt} descriptiu i concís; títol en \texttt{<h>} separat.
-}
-
-\chapter{Rendiment, SEO tècnic i qualitat de codi}
-
-\issue{AUD-028}{SevHigh}{ALTA}{Rendiment}{
-\textbf{Descripció.} Imatges sense optimització moderna sistemàtica: JPEGs massius de WhatsApp, \texttt{srcset} present però amb fitxers originals de megapíxels.
-
-\textbf{Impacte.} LCP (Largest Contentful Paint) degradat; cost de dades mòbils elevat.
-
-\textbf{Recomanació.} WebP/AVIF, compressió, dimensions màximes 1600px per portades.
-}
-
-\issue{AUD-029}{SevMed}{MITJANA}{SEO}{
-\textbf{Descripció.} Atribut HTML duplicat \texttt{fetchpriority="high" fetchpriority="high"} a imatges de la portada (error de marcado).
-
-\textbf{Impacte.} Indica sortida HTML invàlida; possible comportament imprevisible del navegador.
-}
-
-\issue{AUD-030}{SevMed}{MITJANA}{Rendiment}{
-\textbf{Descripció.} CSS inline massiu de \texttt{wp-block-library} i estils Elementor injectats al document ($>$100KB estimats només a la portada).
-
-\textbf{Impacte.} Temps de renderització i bloqueig del parser HTML.
-}
-
-\issue{AUD-031}{SevLow}{BAIXA}{SEO}{
-\textbf{Descripció.} Meta \texttt{description} i dades estructurades (\texttt{schema.org}) no verificades com a completes per a \texttt{ScholarlyArticle} / \texttt{Periodical} en l'HTML servit.
-
-\textbf{Recomanació.} JSON-LD per article, autor, número, ISSN si escau.
-}
-
-\issue{AUD-032}{SevLow}{BAIXA}{Manteniment}{
-\textbf{Descripció.} Servidor Apache amb LiteSpeed cache (\texttt{X-LiteSpeed-Tag}) però sense capçaleres de cache agressives a HTML públic (\texttt{Cache-Control: no-cache} en algunes rutes admin/login).
-
-\textbf{Nota.} Acceptable per zones autenticades; cal verificar cache per a visitants anònims.
-}
+% Catàleg generat des de issues_catalog.py — regenerar amb: python build-pdf.py
+\input{issues-body.tex}
 
 \chapter{Matriu resum de incidències}
 
@@ -434,6 +181,8 @@ AUD-032 & BAIXA & Manteniment & Cache inconsistent \\
 \chapter{Conclusions i recomanació estratègica}
 
 El web actual de \url{https://revistarafec.com/} \textbf{no compleix} els requisits mínims de seguretat, fiabilitat i presentació editorial d'una revista acadèmica contemporània. Les incidències AUD-001, AUD-002, AUD-010 i AUD-015 són bloquejants per a qualsevol estratègia de creixement, citació o col·laboració institucional.
+
+Aquest informe no només documenta \textbf{32 punts de fallada}, sinó \textbf{138 accions correctores} concretes repartides en seguretat, legal, SEO, rendiment, estructura editorial i identitat de marca. El volum d'intervencions necessàries reflecteix un deute tècnic acumulat que no es resol amb pegats puntuals sinó amb un pla de migració estructural.
 
 Es recomana \textbf{substituir el WordPress de producció} per la nova implementació estàtica React/Vite ja desenvolupada al repositori \url{https://github.com/Javi-cr9/revista-rafec}, que adreça:
 

@@ -1,0 +1,466 @@
+% Generat automàticament per build-pdf.py — no editar a mà
+% Total accions correctores documentades: 138
+
+\chapter{Seguretat i confiança (HTTPS / SSL)}
+\issue{AUD-001}{SevCrit}{CRÍTICA}{Seguretat}{
+\textbf{Descripció detallada.} El domini \url{http://revistarafec.com/} respon amb HTTP/1.1 200 OK sense cap redirecció permanent cap a HTTPS. Qualsevol usuari que escrigui l'adreça sense «\url{https://»}, que arribi des d'un enllaç antic o que utilitzi una xarxa compromesa accedeix al contingut en clar. El navegador mostra explícitament l'avís «No és segur» a la barra d'adreces, cosa que és especialment greu per a una publicació acadèmica que demana confiança institucional. Evidència: curl -I \url{http://revistarafec.com/} retorna 200 sense capçalera Location; captura 02-home-http-browser-bar.png.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{seguretat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (5 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Configurar redirecció 301 global HTTP→HTTPS al servidor (Apache/LiteSpeed o .htaccess).
+  \item Verificar que tots els subdominis i www/no-www redirigeixin correctament.
+  \item Activar HSTS (Strict-Transport-Security) un cop estabilitzat HTTPS.
+  \item Actualitzar enllaços interns, campanyes i material imprès per usar només HTTPS.
+  \item Sol·licitar revisió a Google Search Console per confirmar canvi d'URL preferida.
+\end{enumerate}
+}
+
+\issue{AUD-002}{SevCrit}{CRÍTICA}{Seguretat}{
+\textbf{Descripció detallada.} La portada servida per HTTPS carrega com a mínim vuit recursos actius per HTTP: fonts tipogràfiques Cardo i Roboto (CSS @font-face amb url http://), el logotip wordmark principal (PNG), i enllaços del submenú «Seccions» cap a /category/... en HTTP. Això genera «mixed content»: el navegador pot bloquejar fonts i imatges, mostrar advertiments addicionals de seguretat i degradar la tipografia. Evidència: inspecció HTML de la portada i captura 02-home-http-browser-bar.png.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{seguretat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (5 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Canviar WordPress Address (URL) i Site Address (URL) a https:// a Ajustaments→General.
+  \item Executar migració de URLs a la base de dades (Better Search Replace o WP-CLI search-replace).
+  \item Revisar i corregir URLs a Elementor, widgets, menús i mitjans de la biblioteca.
+  \item Forçar HTTPS als enllaços de categories i pàgines estàtiques del menú.
+  \item Comprovar amb un escaneig de contingut mixt (Why No Padlock, SSL Labs) fins a zero avisos.
+\end{enumerate}
+}
+
+\issue{AUD-003}{SevHigh}{ALTA}{Seguretat}{
+\textbf{Descripció detallada.} Cap de les respostes HTTPS analitzades a la portada inclou la capçalera Strict-Transport-Security. Sense HSTS, un usuari que visita primer per HTTP (abans de la redirecció) o un atacant en xarxa pot forçar connexions no xifrades en visites posteriors. Per a un lloc editorial amb lectors recurrents i col·laboradors acadèmics, l'absència d'HSTS és una llacuna bàsica de dur durada.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{seguretat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Afegir Strict-Transport-Security: max-age=31536000; includeSubDomains; preload.
+  \item Implementar la capçalera a nivell de servidor virtual host o CDN.
+  \item Comprovar que el certificat SSL cobreixi www i apex abans d'activar preload.
+  \item Validar presència de HSTS amb securityheaders.com o curl -I.
+\end{enumerate}
+}
+
+\issue{AUD-004}{SevHigh}{ALTA}{Seguretat}{
+\textbf{Descripció detallada.} El servidor revela X-Powered-By: PHP/7.4.33. PHP 7.4 va arribar al final de vida (EOL) el novembre de 2022 i no rep pegats de seguretat oficials. WordPress sobre PHP obsolet multiplica el risc d'explotació de vulnerabilitats conegudes (RCE, escalada de privilegis). La capçalera exposada facilita l'escaneig automatitzat per bots que busquen objectius vulnerables.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{seguretat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (5 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Actualitzar el runtime a PHP 8.2 o 8.3 amb proves de compatibilitat de plugins/tema.
+  \item Eliminar o ocultar la capçalera X-Powered-By a php.ini o configuració del servidor.
+  \item Actualitzar WordPress core, temes i plugins abans i després del canvi de PHP.
+  \item Executar escaneig de vulnerabilitats (WPScan) post-actualització.
+  \item Documentar política de pegats mensuals per al hosting.
+\end{enumerate}
+}
+
+\issue{AUD-005}{SevHigh}{ALTA}{Seguretat}{
+\textbf{Descripció detallada.} El HTML inclou meta generator amb «WordPress 7.0.2» i «Elementor 3.34.2». La versió 7.0.2 no correspon a cap llançament oficial de WordPress (anomalia que suggereix fork, manipulació o error de desplegament). Això orienta atacants cap a exploits específics i indica mala gestió d'actualitzacions del CMS.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{seguretat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (5 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Actualitzar WordPress a l'última versió estable suportada des del dashboard o WP-CLI.
+  \item Actualitzar Elementor i tots els plugins a versions recents compatibles.
+  \item Eliminar meta tags generator via tema fill, plugin de seguretat o filtre remove\_action.
+  \item Auditar integritat dels fitxers core (checksums WordPress.org).
+  \item Implementar monitorització d'actualitzacions automàtiques per a pegats de seguretat.
+\end{enumerate}
+}
+
+\issue{AUD-006}{SevMed}{MITJANA}{Seguretat}{
+\textbf{Descripció detallada.} L'endpoint /wp-login.php respon 200 OK amb la pantalla d'inici de sessió estàndard de WordPress, visible per qualsevol visitant. Evidència: captura 05-wp-login.png. És el vector clàssic per atacs de força bruta, credential stuffing i enumeració de comptes administratius.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{seguretat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (5 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Implementar limitació d'intents de login (Wordfence, Limit Login Attempts, fail2ban).
+  \item Activar autenticació de dos factors (2FA) per a tots els comptes amb rol editor o superior.
+  \item Canviar l'URL d'accés (WPS Hide Login) i restringir per IP si és possible.
+  \item Monitoritzar logs d'accés i bloquejar IPs sospitoses automàticament.
+  \item Usar contrasenyes robustes i comptes sense nom d'usuari «admin».
+\end{enumerate}
+}
+
+\issue{AUD-007}{SevMed}{MITJANA}{Seguretat}{
+\textbf{Descripció detallada.} L'endpoint /xmlrpc.php respon amb Allow: POST. XML-RPC és un vector històric d'atacs amplificats (pingback DDoS) i brute force contra comptes WordPress. Si no s'utilitza per Jetpack, apps mòbils legacy o integracions externes, mantenir-lo actiu és un risc innecessari.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{seguretat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Desactivar xmlrpc.php via plugin, regla .htaccess o configuració del servidor.
+  \item Verificar que cap servei legítim (Jetpack, app mòbil) el necessiti abans de tancar-lo.
+  \item Bloquejar POST a /xmlrpc.php al WAF o firewall del hosting.
+  \item Revisar logs per detectar intents d'explotació previs.
+\end{enumerate}
+}
+
+\issue{AUD-008}{SevMed}{MITJANA}{Seguretat}{
+\textbf{Descripció detallada.} L'API REST /wp-json/ és accessible públicament (200 OK, Allow: GET). Permet enumerar tipus de contingut, pàgines, metadades del lloc i potencialment usuaris segons la configuració. Amplia la superfície d'atac i filtra l'estructura interna del CMS.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{seguretat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Desactivar enumeració d'usuaris via /wp-json/wp/v2/users si està exposada.
+  \item Restringir endpoints sensibles amb plugin de seguretat o regles WAF.
+  \item Revisar quins endpoints són necessaris per al front-end i tancar la resta.
+  \item Implementar rate limiting a nivell de servidor per a /wp-json/.
+\end{enumerate}
+}
+
+\issue{AUD-009}{SevMed}{MITJANA}{Seguretat}{
+\textbf{Descripció detallada.} wp-login.php inclou X-Frame-Options i CSP frame-ancestors, però les pàgines públiques (portada, articles) no inclouen X-Content-Type-Options, X-Frame-Options, Referrer-Policy ni Content-Security-Policy. La protecció només al login deixa el contingut públic vulnerable a clickjacking i altres vectors.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{seguretat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (5 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Definir un conjunt uniforme de capçaleres de seguretat per a tot el lloc.
+  \item Afegir X-Frame-Options: SAMEORIGIN i X-Content-Type-Options: nosniff globalment.
+  \item Implementar Referrer-Policy: strict-origin-when-cross-origin.
+  \item Valorar CSP progressiva per limitar scripts i iframes no autoritzats.
+  \item Validar amb securityheaders.com fins a nota acceptable (B o superior).
+\end{enumerate}
+}
+
+\chapter{Fiabilitat, disponibilitat i errors}
+\issue{AUD-010}{SevCrit}{CRÍTICA}{Fiabilitat}{
+\textbf{Descripció detallada.} El mapa del lloc oficial /wp-sitemap.xml retorna error de servidor (HTTP 500) o no finalitza la càrrega dins del timeout d'auditoria (45 s). Evidència: curl, navegador i captura 06-sitemap-error.png. Google i altres cercadors depenen del sitemap per descobrir URLs noves i actualitzades; un 500 persistent impedeix la indexació sistemàtica.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{fiabilitat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (5 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Revisar logs d'error PHP/LiteSpeed per identificar plugin o consulta que provoca el 500.
+  \item Regenerar sitemap desactivant temporalment plugins SEO conflictius.
+  \item Verificar permisos de fitxers i memòria PHP (memory\_limit) per a generació de sitemap.
+  \item Provar sitemap manual alternatiu (Yoast/RankMath) si el natiu de WP falla.
+  \item Validar que /wp-sitemap.xml retorna XML vàlid abans de reenviar a Search Console.
+\end{enumerate}
+}
+
+\issue{AUD-011}{SevHigh}{ALTA}{Fiabilitat}{
+\textbf{Descripció detallada.} A més del sitemap natiu de WordPress, /sitemap.xml també retorna HTTP 500. La redundància de fallada indica un problema sistèmic (plugin SEO, .htaccess, límit de recursos) i no un error puntual d'un sol fitxer.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{fiabilitat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Depurar la causa comuna del 500 en ambdós endpoints de sitemap.
+  \item Eliminar regles .htaccess duplicades o conflictives per a sitemap.
+  \item Generar sitemap estàtic com a mesura provisional mentre es resol el dinàmic.
+  \item Enviar sitemap funcional a Google Search Console i Bing Webmaster Tools.
+\end{enumerate}
+}
+
+\issue{AUD-012}{SevHigh}{ALTA}{Fiabilitat}{
+\textbf{Descripció detallada.} robots.txt declara Sitemap: \url{https://revistarafec.com/wp-sitemap.xml}, però aquest recurs falla (AUD-010). Els crawlers reben instruccions contradictòries: el fitxer robots indica on trobar el mapa, però el mapa no existeix operativament. Això malgasta el «crawl budget» i retarda la indexació.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{fiabilitat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Corregir wp-sitemap.xml abans de mantenir la referència a robots.txt.
+  \item Actualitzar robots.txt amb URL de sitemap verificada i funcional.
+  \item Incluir totes les URLs rellevants (articles, seccions, pàgines legals).
+  \item Revalidar robots.txt a Search Console després del canvi.
+\end{enumerate}
+}
+
+\issue{AUD-013}{SevHigh}{ALTA}{Legal}{
+\textbf{Descripció detallada.} Les rutes /avis-legal/ i /privacitat/ retornen HTTP 404. El peu de pàgina enllaça text legal però les pàgines catalanes esperades no existeixen. Evidència: captura 04-avis-legal-404.png. Per a una revista que recopila dades de contacte, analytics i pot tenir col·laboradors, l'absència d'avís legal i política de privacitat és un risc de compliment RGPD/LOPDGDD.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{legal}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (5 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Redactar i publicar Avís legal amb titular, contacte, propietat intel·lectual i responsabilitat.
+  \item Publicar Política de privacitat conforme RGPD (base legal, drets, conservació, DPO si escau).
+  \item Crear URLs coherents: /avis-legal, /privacitat, /galetes (o equivalent en català).
+  \item Enllaçar les tres pàgines des del footer de totes les plantilles.
+  \item Revisar amb assessor legal abans de publicació oficial.
+\end{enumerate}
+}
+
+\issue{AUD-014}{SevMed}{MITJANA}{Legal}{
+\textbf{Descripció detallada.} No s'ha detectat política de galetes accessible a /galetes/ ni banner de consentiment visible a la portada. Si el lloc utilitza Google Analytics, embeds de tercers, fonts externes o plugins de seguiment, l'absència de mecanisme de consentiment pot suposar incompliment de ePrivacy i RGPD.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{legal}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (5 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Auditar quines galetes i scripts de tercers carrega realment el lloc.
+  \item Implementar banner de consentiment (Complianz, Cookiebot o equivalent) abans de cookies no tècniques.
+  \item Publicar política de galetes detallant tipus, finalitat i durada.
+  \item Configurar analytics per no executar-se fins a consentiment explícit.
+  \item Documentar registre de consentiments si es recopilen dades personals.
+\end{enumerate}
+}
+
+\chapter{Arquitectura d'informació i estructura de URLs}
+\issue{AUD-015}{SevCrit}{CRÍTICA}{Estructura}{
+\textbf{Descripció detallada.} Els articles segueixen el patró /títol-de-larticle/nom-de-lautor/ en lloc d'un esquema editorial semàntic (/articles/slug/, /numero/01/slug/). Exemple: .../la-tensio-migratoria-explica-la-societat-catalana/miquel-hernandez-valles/. Evidència: captura 03-articulo-url-estructura.png. Les URLs queden lligades a l'autor: si canvia la coautoria o es corregeix el nom, es trenca l'enllaç. Dificulta citació acadèmica, DOI-like permanence i SEO.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{estructura}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (5 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Definir esquema d'URLs estable: /articles/{slug}/ o /numero/{n}/{slug}/.
+  \item Configurar permalinks a WordPress i redireccions 301 des de URLs antigues.
+  \item Implementar taxonomies «Número de revista» i «Secció» independents de l'autor.
+  \item Actualitzar enllaços interns, Google Scholar i material citat.
+  \item Generar mapa de redireccions abans de la migració per no perdre posicionament.
+\end{enumerate}
+}
+
+\issue{AUD-016}{SevHigh}{ALTA}{Estructura}{
+\textbf{Descripció detallada.} Les seccions editorials enllaçades com a /category/slug/ (taxonomia genèrica de blog WordPress) apareixen al menú desplegable «Seccions» amb URLs en HTTP. Transmet percepció de blog personal en lloc de revista acadèmica estructurada per números i seccions temàtiques.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{estructura}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Migrar categories a pàgines o taxonomia custom «Secció» amb URLs /seccions/{slug}/.
+  \item Corregir tots els enllaços del menú a HTTPS.
+  \item Crear landing pages per secció amb descripció editorial i llistat d'articles.
+  \item Eliminar dependència visual de l'estructura «category» de WordPress.
+\end{enumerate}
+}
+
+\issue{AUD-017}{SevMed}{MITJANA}{Estructura}{
+\textbf{Descripció detallada.} Convencions d'URL incoherents: /contacte-amb-nosaltres/ vs /contacte/ esperat; /sobre-el-projecte/ acceptable però sense coherència amb la resta de rutes curtes en català. Enllaços difícils de memoritzar, problemàtics en material imprès, QR i campanyes.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{estructura}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Definir guia d'estil d'URLs (curts, català, sense stop words redundants).
+  \item Unificar slugs: /contacte/, /sobre/, /articles/, /autors/, /numero/.
+  \item Implementar redireccions 301 des de slugs antics.
+  \item Actualitzar menús, footers i PDFs amb les noves URLs.
+\end{enumerate}
+}
+
+\issue{AUD-018}{SevMed}{MITJANA}{Contingut}{
+\textbf{Descripció detallada.} La portada mostra només 4 articles destacats mentre el número 1 conté almenys 9 obres segons l'inventari editorial. Cinc articles no apareixen a l'entrada principal del lloc. El visitant percep una revista incompleta o abandonada.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{contingut}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Crear pàgina d'índex per número amb llistat complet d'articles.
+  \item Implementar paginació o «Veure tots els articles del número X».
+  \item Revisar consulta de la portada (WP\_Query / Elementor) per no amagar contingut.
+  \item Destacar editorialment el número actual amb accés al PDF si existeix.
+\end{enumerate}
+}
+
+\issue{AUD-019}{SevMed}{MITJANA}{Estructura}{
+\textbf{Descripció detallada.} Existeix /autors/ com a pàgina però sense arquitectura clara de perfils d'autor SEO-friendly. Falta biografia estructurada, ORCID, affiliations i llistat d'obres per autor. Per a una revista acadèmica, l'autor és entitat citació clau.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{estructura}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Crear plantilla de perfil d'autor: /autors/{slug}/ amb bio, foto, ORCID.
+  \item Llistar automàticament totes les obres per autor.
+  \item Afegir schema.org Person/ProfilePage per a cada autor.
+  \item Enllaçar autors des de cada article i des de l'índex general.
+\end{enumerate}
+}
+
+\issue{AUD-020}{SevLow}{BAIXA}{Estructura}{
+\textbf{Descripció detallada.} Capçaleres Link inclouen rel=shortlink i URLs ?p=ID duplicant les URLs canòniques. Dilueix el senyal SEO i pot generar contingut duplicat indexat per cercadors.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{estructura}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Eliminar shortlinks via filtre remove\_action('wp\_head', 'wp\_shortlink\_wp\_head').
+  \item Verificar que cada pàgina té una única URL canònica rel=canonical correcta.
+  \item Revisar a Search Console cobertura per URLs duplicades ?p=.
+  \item Consolidar senyal amb redireccions 301 si ja estan indexades.
+\end{enumerate}
+}
+
+\chapter{Estètica, identitat de marca i experiència d'usuari}
+\screenshot{screenshots/01-home-https.png}{Portada actual: llistat de posts WordPress sense hero editorial ni jerarquia visual clara.}
+\issue{AUD-021}{SevHigh}{ALTA}{Estètica}{
+\textbf{Descripció detallada.} El logotip principal (custom-logo) i el favicon són una foto exportada de WhatsApp (WhatsApp-Image-2025-12-16...jpeg, 2048×2048 px). Per a una revista acadèmica de referència, utilitzar captures de missatgeria com a identitat visual transmet amateurisme i manca de inversió en marca.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{estètica}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Encarregar o dissenyar logotip vectorial (SVG) i wordmark «Ràfec» professional.
+  \item Generar favicon dedicat (32×32, 180×180 apple-touch) des del logotip oficial.
+  \item Substituir totes les instàncies del logo WhatsApp al tema i Elementor.
+  \item Definir manual de marca: colors, tipografies, ús del logotip.
+\end{enumerate}
+}
+
+\issue{AUD-022}{SevHigh}{ALTA}{Estètica}{
+\textbf{Descripció detallada.} El wordmark «ràfec» en minúscules (Diseno-sin-titulo-2-edited-1.png) es carrega per HTTP, amb aparença de plantilla Canva genèrica. Incoherència amb «Ràfec», «ràfec» i variants al footer. Reforça percepció de marca no curada.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{estètica}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Redissenyar wordmark en alta resolució (PNG/WebP + SVG) servit només per HTTPS.
+  \item Unificar capitalització: «Ràfec» o «RÀFEC» segons guia de marca.
+  \item Optimitzar pes del fitxer (<50 KB per al header).
+  \item Implementar logo responsive (versió compacta per mòbil).
+\end{enumerate}
+}
+
+\issue{AUD-023}{SevMed}{MITJANA}{Estètica}{
+\textbf{Descripció detallada.} Les imatges destacades dels articles són fotografies WhatsApp (1918 px, sense tractament gràfic editorial uniforme). Aspecte irregular entre publicacions i pes excessiu que alenteix la càrrega.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{estètica}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Definir plantilla de portada editorial (mida, tipografia, color de marca).
+  \item Regenerar portades dels 9+ articles amb criteri visual homogeni.
+  \item Comprimir i convertir a WebP/AVIF amb dimensions màximes 1600 px.
+  \item Establir checklist de publicació: cap article sense portada optimitzada.
+\end{enumerate}
+}
+
+\issue{AUD-024}{SevMed}{MITJANA}{UX}{
+\textbf{Descripció detallada.} Twenty Twenty-Five + Elementor sense sistema de disseny coherent: tipografies mixtes (Manrope, Fira Code, Cardo, Roboto), colors de submenú (\#b7b58f) amb contrast insuficient. Evidència: captura 07-movil-home.png. La interfície no transmet rigor acadèmic.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{ux}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Definir design system: 2 tipografies (titular + cos), paleta de 4-5 colors.
+  \item Aplicar tokens de color i tipografia globalment via tema fill o Elementor Kit.
+  \item Verificar contrast WCAG AA en textos i enllaços del menú.
+  \item Eliminar fonts redundants i carregar només les necessàries (woff2, display=swap).
+\end{enumerate}
+}
+
+\issue{AUD-025}{SevMed}{MITJANA}{UX}{
+\textbf{Descripció detallada.} La portada és un llistat de posts sense hero institucional: no comunica tagline editorial, accés al PDF del número, crida a col·laboració ni jerarquia visual clara. Alta taxa de rebots probable; visitants no entenen el valor en menys de 5 segons.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{ux}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Dissenyar hero amb missió de la revista, número actual i CTA principal.
+  \item Afegir bloc «Número en curs» amb portada, sumari i enllaç PDF.
+  \item Incloure crida a enviar originals / col·laborar.
+  \item Separar visualment articles destacats del contingut institucional.
+\end{enumerate}
+}
+
+\issue{AUD-026}{SevLow}{BAIXA}{Estètica}{
+\textbf{Descripció detallada.} El peu de pàgina mostra © 2025 mentre articles publicats daten de juliol 2026. Detall petit però reforça sensació de web abandonada o sense manteniment periòdic.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{estètica}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (3 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Actualitzar copyright a 2026 (o rang dinàmic © 2025–2026).
+  \item Implementar any dinàmic via PHP o bloc reutilitzable.
+  \item Revisar dates de publicació i metadades per coherència global.
+\end{enumerate}
+}
+
+\issue{AUD-027}{SevLow}{BAIXA}{Accessibilitat}{
+\textbf{Descripció detallada.} Atributs alt de imatges repeteixen títols en MAJÚSCULES COMPLETES, empitjorant l'experiència de lectors de pantalla i incumplint bones pràctiques WCAG.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{accessibilitat}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Reescriure alt amb descripció concisa en cas normal (no majúscules).
+  \item Separar títol visual (<h1>, <h2>) del text alternatiu de la imatge.
+  \item Auditar totes les imatges destacades amb ferramenta WAVE o axe.
+  \item Formar redactors en criteris d'accessibilitat per a nous articles.
+\end{enumerate}
+}
+
+\chapter{Rendiment, SEO tècnic i qualitat de codi}
+\issue{AUD-028}{SevHigh}{ALTA}{Rendiment}{
+\textbf{Descripció detallada.} JPEGs massius de WhatsApp amb srcset present però fitxers originals de megapíxels. Impacte directe en LCP (Largest Contentful Paint), Core Web Vitals i cost de dades mòbils per lectors.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{rendiment}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (5 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Convertir imatges a WebP/AVIF amb fallback per navegadors antics.
+  \item Limitar dimensions màximes: 1600 px ample per portades, 1200 per inline.
+  \item Implementar lazy loading natiu i decoding=async.
+  \item Instal·lar plugin d'optimització (ShortPixel, Imagify) o pipeline CDN.
+  \item Mesurar LCP abans/després amb PageSpeed Insights.
+\end{enumerate}
+}
+
+\issue{AUD-029}{SevMed}{MITJANA}{SEO}{
+\textbf{Descripció detallada.} Atribut fetchpriority="high" apareix duplicat a imatges de la portada (fetchpriority="high" fetchpriority="high"). Indica HTML mal generat per tema/plugin; comportament imprevisible del navegador i possible penalització de qualitat de codi.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{seo}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Localitzar plantilla o plugin que duplica l'atribut (tema, Elementor, optimitzador).
+  \item Corregir plantilla per emitre un sol fetchpriority per element.
+  \item Validar HTML amb validator.w3.org després del pegat.
+  \item Revisar altres atributs duplicats (class, loading).
+\end{enumerate}
+}
+
+\issue{AUD-030}{SevMed}{MITJANA}{Rendiment}{
+\textbf{Descripció detallada.} CSS inline massiu de wp-block-library i estils Elementor injectats al document (>100 KB estimats només a la portada). Bloqueja el parser HTML i retarda First Contentful Paint.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{rendiment}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Externalitzar CSS crític i diferir estils no crítics.
+  \item Desactivar blocs Gutenberg no utilitzats (Asset CleanUp, Perfmatters).
+  \item Minificar i combinar fulls d'estil on sigui possible.
+  \item Avaluar migració a tema més lleuger o generació estàtica.
+\end{enumerate}
+}
+
+\issue{AUD-031}{SevLow}{BAIXA}{SEO}{
+\textbf{Descripció detallada.} Meta description i dades estructurades no verificades com a completes per ScholarlyArticle / Periodical. Perd oportunitat de rich snippets, Google Scholar i discoverability acadèmica.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{seo}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Implementar JSON-LD Periodical per al lloc (nom, ISSN si escau, editor).
+  \item Afegir ScholarlyArticle per cada publicació (autor, data, abstract).
+  \item Incloure BreadcrumbList i Organization al schema global.
+  \item Validar amb Google Rich Results Test.
+\end{enumerate}
+}
+
+\issue{AUD-032}{SevLow}{BAIXA}{Manteniment}{
+\textbf{Descripció detallada.} Servidor Apache/LiteSpeed amb X-LiteSpeed-Tag però sense capçaleres de cache agressives a HTML públic. Algunes rutes mostren Cache-Control: no-cache (acceptable per admin) però cal verificar cache per visitants anònims.
+
+\textbf{Impacte.} Aquesta incidència contribueix al degradament global del lloc en l'àmbit \textit{manteniment}. Requereix intervenció explícita del equip tècnic o del proveïdor d'allotjament.
+
+\textbf{Accions correctores necessàries} (4 tasques):
+\begin{enumerate}[leftmargin=*, nosep]
+  \item Configurar Cache-Control i TTL adequats per HTML estàtic (visitants anònims).
+  \item Excloure wp-admin, wp-login i cookies de sessió del cache públic.
+  \item Provar LiteSpeed Cache o CDN amb purge automàtic en publicar.
+  \item Mesurar TTFB abans/després de optimitzar cache.
+\end{enumerate}
+}
