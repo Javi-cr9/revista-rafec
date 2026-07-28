@@ -81,7 +81,28 @@
     \draw[RafecAccent, line width=1.2pt] (0,0) -- (10,0);
   \end{tikzpicture}\\[1.2cm]
   {\large \url{https://revistarafec.com/}}\\[0.4cm]
-  {\large Plataforma detectada: WordPress + Elementor + LiteSpeed}\\[1.8cm]
+  {\large Plataforma detectada: WordPress + Elementor + LiteSpeed}\\[0.9cm]
+
+  \begin{minipage}{0.92\textwidth}
+    \color{RafecAccent}\rule{\linewidth}{0.8pt}\\[0.35cm]
+    {\large\bfseries\color{RafecAccent} Tres incidències crítiques detectades}\\[0.45cm]
+    \begin{enumerate}[leftmargin=*, itemsep=0.55cm]
+      \item[\textcolor{SevCrit}{\textbf{AUD-001}}]
+        \textbf{El navegador marca el web com «No és segur».}
+        \url{http://revistarafec.com/} respon sense redirigir a HTTPS. Abans de llegir cap article,
+        l'usuari rep un avís de connexió insegura --- incompatible amb la credibilitat d'una revista acadèmica.
+      \item[\textcolor{SevCrit}{\textbf{AUD-010}}]
+        \textbf{Google no pot indexar el contingut (sitemap amb error 500).}
+        El mapa del lloc \texttt{/wp-sitemap.xml} retorna error de servidor. Els cercadors no poden descobrir
+        de forma fiable els articles publicats; el treball editorial queda pràcticament invisible en línia.
+      \item[\textcolor{SevCrit}{\textbf{AUD-013}}]
+        \textbf{No existeixen avís legal ni política de privacitat.}
+        Les pàgines \texttt{/avis-legal/} i \texttt{/privacitat/} retornen 404 tot i estar enllaçades al peu de pàgina.
+        Exposició directa a risc de compliment RGPD/LOPDGDD per a una publicació que recopila dades.
+    \end{enumerate}
+    \color{RafecAccent}\rule{\linewidth}{0.8pt}
+  \end{minipage}\\[0.9cm]
+
   \begin{tabular}{@{}ll@{}}
     \toprule
     \textbf{Data d'auditoria} & 28 de juliol de 2026 \\

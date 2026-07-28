@@ -11,7 +11,7 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-from issues_catalog import ISSUES, TOTAL_ACTIONS
+from issues_catalog import ISSUES, TOP3_CRITICAL, TOTAL_ACTIONS
 
 ROOT = Path(__file__).parent
 SHOTS = ROOT / "screenshots"
@@ -148,17 +148,43 @@ def build_pdf() -> None:
     styles.add(ParagraphStyle(name="IssueTitle", parent=styles["Heading2"], fontSize=10.5, textColor=ACCENT, spaceBefore=12, spaceAfter=4))
     styles.add(ParagraphStyle(name="H1", parent=styles["Heading1"], fontSize=16, textColor=INK, spaceBefore=16, spaceAfter=8))
     styles.add(ParagraphStyle(name="Meta", parent=styles["Normal"], fontSize=9, textColor=MUTED))
+    styles.add(ParagraphStyle(name="AlertHead", parent=styles["Normal"], fontSize=10, leading=13, textColor=colors.HexColor("#B00020"), spaceAfter=2))
+    styles.add(ParagraphStyle(name="AlertBody", parent=styles["Normal"], fontSize=8.5, leading=12, textColor=INK, spaceAfter=8))
 
     story: list = []
 
-    story.append(Spacer(1, 2 * cm))
+    story.append(Spacer(1, 1.2 * cm))
     story.append(Paragraph("INFORME CONFIDENCIAL DE AUDITORIA", ParagraphStyle(name="c", alignment=TA_CENTER, fontSize=11, textColor=ACCENT)))
-    story.append(Spacer(1, 0.4 * cm))
+    story.append(Spacer(1, 0.3 * cm))
     story.append(Paragraph("Revista Ràfec", styles["TitleMain"]))
     story.append(Paragraph("Anàlisi tècnica integral del lloc en producció", styles["Subtitle"]))
-    story.append(Spacer(1, 0.3 * cm))
+    story.append(Spacer(1, 0.25 * cm))
     story.append(Paragraph('<link href="https://revistarafec.com/">https://revistarafec.com/</link>', ParagraphStyle(name="u", alignment=TA_CENTER, fontSize=11, textColor=ACCENT)))
-    story.append(Spacer(1, 1 * cm))
+    story.append(Spacer(1, 0.55 * cm))
+
+    alert_rows: list = [
+        [Paragraph("<b>Tres incidències crítiques detectades</b>", ParagraphStyle(name="ah", fontSize=10, textColor=ACCENT))],
+    ]
+    for code, headline, reality in TOP3_CRITICAL:
+        alert_rows.append([
+            Paragraph(
+                f'<b><font color="#B00020">{code}</font></b> — {headline}<br/>{reality}',
+                styles["AlertBody"],
+            )
+        ])
+    alert_box = Table(alert_rows, colWidths=[15 * cm])
+    alert_box.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FDF5F5")),
+        ("BOX", (0, 0), (-1, -1), 1.2, colors.HexColor("#B00020")),
+        ("LINEBEFORE", (0, 1), (0, -1), 3, colors.HexColor("#B00020")),
+        ("LEFTPADDING", (0, 0), (-1, -1), 10),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+        ("TOPPADDING", (0, 0), (-1, -1), 6),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+    ]))
+    story.append(alert_box)
+    story.append(Spacer(1, 0.45 * cm))
+
     meta = Table([
         ["Data", "28 de juliol de 2026"],
         ["Incidències", f"32 (AUD-001 — AUD-032)"],

@@ -435,3 +435,25 @@ ISSUES = [
 ]
 
 TOTAL_ACTIONS = sum(len(actions) for _, _, _, _, _, actions in ISSUES)
+
+# Tres hallazgos más graves para la portada (verificados en auditoría)
+TOP3_CRITICAL = [
+    (
+        "AUD-001",
+        "El navegador marca el web com «No és segur»",
+        "http://revistarafec.com/ respon sense redirigir a HTTPS. Abans de llegir cap article, "
+        "l'usuari rep un avís de connexió insegura — incompatible amb la credibilitat d'una revista acadèmica.",
+    ),
+    (
+        "AUD-010",
+        "Google no pot indexar el contingut (sitemap amb error 500)",
+        "El mapa del lloc /wp-sitemap.xml retorna error de servidor. Els cercadors no poden descobrir "
+        "de forma fiable els articles publicats; el treball editorial queda pràcticament invisible en línia.",
+    ),
+    (
+        "AUD-013",
+        "No existeixen avís legal ni política de privacitat",
+        "Les pàgines /avis-legal/ i /privacitat/ retornen 404 tot i estar enllaçades al peu de pàgina. "
+        "Exposició directa a risc de compliment RGPD/LOPDGDD per a una publicació que recopila dades.",
+    ),
+]
