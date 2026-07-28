@@ -1,0 +1,533 @@
+{
+  "extractedAt": "2026-07-28T16:59:07.778Z",
+  "site": {
+    "name": "Ràfec",
+    "tagline": "Revista d'història social i cultural dels Països Catalans.",
+    "email": "revista.rafec@gmail.com",
+    "pdfUrl": "/assets/pdfs/RAFEC-n.1.pdf",
+    "logoWordmark": "/assets/brand/rafec-logo.png",
+    "logoIcon": "/assets/brand/rafec-icon.png",
+    "social": {
+      "instagram": "https://instagram.com/revista_rafec",
+      "x": "https://x.com/Revista_Rafec",
+      "harvardStyle": "https://biblioteca.uoc.edu/ca/plana/Estil-Harvard-11th-ed/"
+    }
+  },
+  "sections": [
+    {
+      "id": 23,
+      "name": "Entrevistes",
+      "slug": "entrevistes",
+      "count": 1,
+      "link": "https://revistarafec.com/category/entrevistes/"
+    },
+    {
+      "id": 17,
+      "name": "Història cultural",
+      "slug": "historia-cultural",
+      "count": 2,
+      "link": "https://revistarafec.com/category/historia-cultural/"
+    },
+    {
+      "id": 15,
+      "name": "Història de les dones i entitats dissidents",
+      "slug": "historia-dones-dissidencies",
+      "count": 1,
+      "link": "https://revistarafec.com/category/historia-dones-dissidencies/"
+    },
+    {
+      "id": 14,
+      "name": "Migracions",
+      "slug": "migracions",
+      "count": 1,
+      "link": "https://revistarafec.com/category/migracions/"
+    },
+    {
+      "id": 1,
+      "name": "Miscel·lània",
+      "slug": "miscel-lania",
+      "count": 2,
+      "link": "https://revistarafec.com/category/miscel-lania/"
+    },
+    {
+      "id": 16,
+      "name": "Perifèries de l’imperialisme",
+      "slug": "periferies-imperialisme",
+      "count": 3,
+      "link": "https://revistarafec.com/category/periferies-imperialisme/"
+    },
+    {
+      "id": 13,
+      "name": "Rebel·lies",
+      "slug": "rebellies",
+      "count": 0,
+      "link": "https://revistarafec.com/category/rebellies/"
+    },
+    {
+      "id": 24,
+      "name": "Ressenyes",
+      "slug": "ressenyes",
+      "count": 0,
+      "link": "https://revistarafec.com/category/ressenyes/"
+    },
+    {
+      "id": 22,
+      "name": "Violències",
+      "slug": "violencies",
+      "count": 0,
+      "link": "https://revistarafec.com/category/violencies/"
+    }
+  ],
+  "tags": [
+    {
+      "id": 18,
+      "name": "Número 01",
+      "slug": "numero-01"
+    },
+    {
+      "id": 30,
+      "name": "Número 02",
+      "slug": "numero-02"
+    }
+  ],
+  "issues": [
+    {
+      "id": 18,
+      "name": "Número 01",
+      "slug": "numero-01",
+      "pdfUrl": "/assets/pdfs/RAFEC-n.1.pdf",
+      "articleSlugs": [
+        "la-tensio-migratoria-explica-la-societat-catalana",
+        "dones-bandolers-i-societat-presencia-femenina-en-el-context-del-bandolerisme-catala-xvi-xvii",
+        "la-pobresa-i-lassistencia-als-pobres-a-la-catalunya-baixmedieval-una-mirada-rural",
+        "el-cinema-com-a-eina-de-reproduccio-de-les-relacions-de-poder",
+        "noves-formes-desclavituds-modernes-neocolonialisme-extractivisme-i-austeritat",
+        "sota-vigilancia-vida-quotidiana-experiencies-concentracionaries-i-resistencia-a-les-new-village-de-malaisia-1948-1955",
+        "la-concepcio-de-la-pobresa-al-segle-xvi-sacralitzacio-dessacralitzacio-i-assistencia",
+        "entrevista-a-marcus-rediker-el-sentit-de-la-historia-des-de-baix",
+        "laltra-cara-del-feixisme-italia-el-colonialisme-africa"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Número 02",
+      "slug": "numero-02",
+      "pdfUrl": null,
+      "articleSlugs": []
+    }
+  ],
+  "authors": [
+    {
+      "id": 14,
+      "name": "Anna Guerra Cardona",
+      "slug": "anna-guerra-cardona",
+      "description": "Anna Guerra Cardona (Vilafranca del Penedès, 2002) és historiadora formada a la Universitat Rovira i Virgili, on ha cursat el Grau en Història (2020-2024) i el Màster de Formació del Professorat (2024-2025). La seva recerca se centra en la història social i política de l’època moderna, amb un interès especial pel fenomen del bandolerisme. Actualment estudia aquest fenomen des de la microhistòria, analitzant les estructures de poder locals i el paper de les dones en el bandolerisme, especialment en l’àmbit de Tarragona i l’Alt Camp. Ha participat en conferències sobre bandolerisme en clau de gènere i ha publicat treballs vinculats a la divulgació històrica, com l’estudi sobre el bandolerisme en el marc de la Fira dels Bandolers d’Alcover.",
+      "avatar": "/assets/avatars/cropped-WhatsApp-Image-2026-07-18-at-09.42.15.jpeg",
+      "link": "https://revistarafec.com/author/anna-guerra-cardona/"
+    },
+    {
+      "id": 13,
+      "name": "Joan Busoms Cabanas",
+      "slug": "joan-busoms-cabanas",
+      "description": "Nascut a Berga (Berguedà) l'any 1998, sóc graduat en història a la Universitat de Barcelona (2021), després realitzo el màster en Formació del Professorat de Secundària (2022) en la mateixa universitat. Des de l'any 2020 sóc membre de Civitas Cultura, entitat dinamitzadora d'espais patrimonials romànics del Berguedà. L'any 2023 vaig ser beneficiat d'una beca a l'Arxiu Nacional de Catalunya, on la meva tasca es focalitzava en la descripció de fons medievals i moderns. L'any 2024 m’incorporo com a tècnic d'investigació al departament Geografia, Història i Història de l'Art de la Universitat de Lleida, en el marc del projecte Mortalitas “Crisis de mortalitat al mediterrani nord- occidental, segles XI-XVI: memòria narrativa, registres serials i construcció d'índexs sociodemogràfics”. És en el marc d’aquest projecte que el juliol del 2025 inicio la meva tesi doctoral a la mateixa Universitat de Lleida, amb un contracte predoctoral.",
+      "avatar": "/assets/avatars/9128dd47022b46bdd4d053715984b15e8ab00cb7cc5b33b72e8008e3aa1267d4",
+      "link": "https://revistarafec.com/author/joan-busoms-cabanas/"
+    },
+    {
+      "id": 9,
+      "name": "Joan Cebrian i Calvo",
+      "slug": "joan-cebrian-i-calvo",
+      "description": "",
+      "avatar": "/assets/avatars/cropped-WhatsApp-Image-2025-12-23-at-18.33.26-edited-1.jpeg",
+      "link": "https://revistarafec.com/author/joan-cebrian-i-calvo/"
+    },
+    {
+      "id": 12,
+      "name": "Julián Antón Maciá",
+      "slug": "julian",
+      "description": "Julián Antón Maciá (Callosa de Segura, 1992). Graduat en Estudis Anglesos, Llengua, Literatura i Cultura per la U.N.E.D. i Màster en Traducció Especialitzada per la UVic - UCC especialitzat en Comunicació Audiovisual. Actualment exerceix com a docent d'anglès. El seu camp d'estudi està enfocat en la traductologia i els estudis postcolonials.",
+      "avatar": "/assets/avatars/cropped-WhatsApp-Image-2026-07-03-at-09.48.06-2.jpeg",
+      "link": "https://revistarafec.com/author/julian/"
+    },
+    {
+      "id": 8,
+      "name": "Laura Campos",
+      "slug": "laura-campos",
+      "description": "Laura Campos (2003, Gironella). Grau en Història per la Universitat Autònoma de Barcelona. Màster en Història i identitats en el mediterrani occidental (segles XV-XIX) per la Universitat de Barcelona. Actualment investigant espiritualitat i Contrareforma a la Barcelona del segle XVI.",
+      "avatar": "/assets/avatars/cropped-WhatsApp-Image-2026-05-29-at-09.19.59-1-1.jpeg",
+      "link": "https://revistarafec.com/author/laura-campos/"
+    },
+    {
+      "id": 15,
+      "name": "Miquel Hernandez Valles",
+      "slug": "miquel-hernandez-valles",
+      "description": "Miquel Hernández Vallès és graduat en Història per la Universitat de Barcelona i màster en Història Contemporània per la Universitat Autònoma de Barcelona i l’Euskal Herriko Unibertsitatea. Ha investigat les expressions polítiques que ha adoptat la problemàtica de l’habitatge des de la Transició, així com la seva imbricació amb els processos migratoris a Barcelona.",
+      "avatar": "/assets/avatars/72253f8e952ec88ac6faf17c78102357a5a9e55794f89c65b88dc43fd1731011",
+      "link": "https://revistarafec.com/author/miquel-hernandez-valles/"
+    },
+    {
+      "id": 11,
+      "name": "Uxia Aguiló Peláez",
+      "slug": "uxia",
+      "description": "Uxia Aguiló Peláez (sa Pobla, Mallorca, 2003) està acabant el grau d’Història, Política i Economia Contemporània a la Universitat Autònoma de Barcelona (2022-2026). El proper curs iniciarà el Màster d’Història Contemporània en aquesta mateixa universitat. La seva àrea de recerca se centra en la configuració de la revolució socialista en un país no industrialitzat: Cuba.",
+      "avatar": "/assets/avatars/cropped-WhatsApp-Image-2026-06-19-at-10.06.09-2.jpeg",
+      "link": "https://revistarafec.com/author/uxia/"
+    },
+    {
+      "id": 10,
+      "name": "Xavier Seguí Solivellas",
+      "slug": "xavier",
+      "description": "Xavier Seguí Solivellas (2003, Palma) és graduat en Història per la Universitat Autònoma de Barcelona (2021–2025), on es va especialitzar en història contemporània. Els seus interessos de recerca es centren en la història social i política del segle XX.Actualment és professor de Geografia i Història.",
+      "avatar": "/assets/avatars/cropped-cropped-cropped-WhatsApp-Image-2025-12-23-at-18.35.07-edited.jpeg",
+      "link": "https://revistarafec.com/author/xavier/"
+    }
+  ],
+  "editorialCommittee": [
+    {
+      "name": "Candela Landín",
+      "bio": "Candela Landín (1999, Lomas de Zamora). Grau en Història i Màster en Història Contemporània per la Universitat Autònoma de Barcelona. La seva àrea de recerca es centra en la violencia sexual i el terrorisme d'Estat emmarcat en el context de la Argentina de finals del segle XX.",
+      "photo": "/assets/images/WhatsApp-Image-2025-12-23-at-18.33.54-1-edited-1.jpeg"
+    },
+    {
+      "name": "Joan Cebrian i Calvo",
+      "bio": "Joan Cebrian i Calvo (Barcelona, 2001) és graduat en Història per la Universitat Autònoma de Barcelona i estudiant de Filosofia. Ha cursat el Màster d’Història Contemporània en aquesta mateixa universitat i iniciarà una tesi doctoral centrada en l’estudi de l’imperialisme i el neoimperialisme al sud-est asiàtic.",
+      "photo": "/assets/images/WhatsApp-Image-2025-12-23-at-18.33.26-edited-1.jpeg"
+    },
+    {
+      "name": "Laura Campos",
+      "bio": "Laura Campos (2003, Gironella). Grau en Història per la Universitat Autònoma de Barcelona. Màster en Història i identitats en el mediterrani occidental (segles XV-XIX) per la Universitat de Barcelona. Actualment investigant espiritualitat i Contrareforma a la Barcelona del segle XVI.",
+      "photo": "/assets/images/WhatsApp-Image-2025-12-23-at-18.33.39-1-edited-1.jpeg"
+    },
+    {
+      "name": "Xavier Seguí Solivellas",
+      "bio": "Xavier Seguí Solivellas (2003, Palma, Mallorca) és graduat en Història per la Universitat Autònoma de Barcelona (2021–2025), on es va especialitzar en història contemporània. Els seus interessos de recerca se centren en la història social i política del segle XX. Actualment desenvolupant el Màster en Formació del Professorat (UIB).",
+      "photo": "/assets/images/WhatsApp-Image-2025-12-23-at-18.35.07-edited.jpeg"
+    }
+  ],
+  "pages": [
+    {
+      "id": 120,
+      "slug": "home",
+      "title": "home",
+      "excerpt": "",
+      "link": "https://revistarafec.com/"
+    },
+    {
+      "id": 118,
+      "slug": "darrer-numero",
+      "title": "Darrer número",
+      "excerpt": "Número 1 Obre el PDF",
+      "link": "https://revistarafec.com/darrer-numero/"
+    },
+    {
+      "id": 113,
+      "slug": "contacte-amb-nosaltres",
+      "title": "contacte-amb-nosaltres",
+      "excerpt": "Col·laboracions Ràfec és un projecte obert a la recepció de propostes tant per als números monogràfics de la revista com per a les seccions independents. Les persones interessades a col·laborar poden fer-nos arribar la seva proposta escrivint a revista.rafec@gmail.com, adjuntant un document que inclogui una breu biografia acadèmica de l’autora i l’article complet. Un cop […]",
+      "link": "https://revistarafec.com/contacte-amb-nosaltres/"
+    },
+    {
+      "id": 110,
+      "slug": "sobre-el-projecte",
+      "title": "sobre-el-projecte",
+      "excerpt": "Sobre el projecte Una revista d’història social i cultural per explicar el present des del passat. Ràfec és una revista d'història social i cultural nascuda al si dels Països Catalans. Sota la llum del materialisme històric, neix amb la voluntat d'obrir un espai de recerca i de pensament que entengui la història com una eina […]",
+      "link": "https://revistarafec.com/sobre-el-projecte/"
+    },
+    {
+      "id": 76,
+      "slug": "autors",
+      "title": "Autors",
+      "excerpt": "Veus que escriuen i construeixen aquesta revista. Descobreix els autors i els seus articles.",
+      "link": "https://revistarafec.com/autors/"
+    }
+  ],
+  "articles": [
+    {
+      "id": 676,
+      "slug": "la-tensio-migratoria-explica-la-societat-catalana",
+      "authorSlug": "miquel-hernandez-valles",
+      "title": "LA TENSIÓ MIGRATÒRIA EXPLICA LA SOCIETAT CATALANA",
+      "excerpt": "Aquest article analitza la immigració com un element estructural en la formació i transformació de la societat catalana contemporània. A partir del cas de Barcelona, el text defensa que les grans onades migratòries no poden entendre’s com un fenomen extern o excepcional, sinó com una condició necessària del desenvolupament capitalista, de la urbanització i de la configuració de la classe treballadora catalana. L’article ressegueix tres grans etapes —la industrialització de finals del segle XIX i inicis del XX, el desarrollismo franquista dels anys seixanta i la globalització terciaritzada des dels anys vuitanta i noranta— per mostrar com cada moment històric ha produït noves formes d’absorció de mà d’obra i noves figures d’alteritat. Finalment, el text assenyala que la categoria d’“immigrant” és una construcció política travessada per la contradicció entre la necessitat econòmica de nova població treballadora i la seva estigmatització social, racial i nacional.",
+      "date": "2026-07-25T08:09:12",
+      "modified": "2026-07-25T08:14:14",
+      "coverImage": "/assets/covers/cover-la-tensio-migratoria-v3.jpg",
+      "author": {
+        "id": 15,
+        "name": "Miquel Hernandez Valles",
+        "slug": "miquel-hernandez-valles",
+        "description": "Miquel Hernández Vallès és graduat en Història per la Universitat de Barcelona i màster en Història Contemporània per la Universitat Autònoma de Barcelona i l’Euskal Herriko Unibertsitatea. Ha investigat les expressions polítiques que ha adoptat la problemàtica de l’habitatge des de la Transició, així com la seva imbricació amb els processos migratoris a Barcelona.",
+        "avatar": "/assets/avatars/72253f8e952ec88ac6faf17c78102357a5a9e55794f89c65b88dc43fd1731011"
+      },
+      "categories": [
+        {
+          "id": 14,
+          "name": "Migracions",
+          "slug": "migracions"
+        }
+      ],
+      "tags": [
+        {
+          "id": 18,
+          "name": "Número 01",
+          "slug": "numero-01"
+        }
+      ],
+      "link": "https://revistarafec.com/la-tensio-migratoria-explica-la-societat-catalana/miquel-hernandez-valles/"
+    },
+    {
+      "id": 669,
+      "slug": "dones-bandolers-i-societat-presencia-femenina-en-el-context-del-bandolerisme-catala-xvi-xvii",
+      "authorSlug": "anna-guerra-cardona",
+      "title": "DONES, BANDOLERS I SOCIETAT: PRESÈNCIA FEMENINA EN EL CONTEXT DEL BANDOLERISME CATALÀ (XVI-XVII)",
+      "excerpt": "Aquest article analitza el bandolerisme català dels segles XVI i XVII des d’una perspectiva de gènere, qüestionant la visió tradicional que l’ha definit com un fenomen exclusivament masculí. A partir del contrast de diverses fonts primàries, tant documentades com inèdites, principalment de la província de Tarragona, s’estudia el paper de les dones dins del bandolerisme com a fautores, mediadores en les xarxes familiars i socials, i també com a víctimes recurrents. Mitjançant una metodologia pròpia de la història local, l’anàlisi microhistòric posa de manifest la centralitat de la violència i la por com a mecanismes de dominació i evidencia la distància existent entre la mitificació literària del bandoler i la realitat documentada.",
+      "date": "2026-07-18T08:05:47",
+      "modified": "2026-07-18T08:18:08",
+      "coverImage": "/assets/covers/cover-dones-bandolers-v3.jpg",
+      "author": {
+        "id": 14,
+        "name": "Anna Guerra Cardona",
+        "slug": "anna-guerra-cardona",
+        "description": "Anna Guerra Cardona (Vilafranca del Penedès, 2002) és historiadora formada a la Universitat Rovira i Virgili, on ha cursat el Grau en Història (2020-2024) i el Màster de Formació del Professorat (2024-2025). La seva recerca se centra en la història social i política de l’època moderna, amb un interès especial pel fenomen del bandolerisme. Actualment estudia aquest fenomen des de la microhistòria, analitzant les estructures de poder locals i el paper de les dones en el bandolerisme, especialment en l’àmbit de Tarragona i l’Alt Camp. Ha participat en conferències sobre bandolerisme en clau de gènere i ha publicat treballs vinculats a la divulgació històrica, com l’estudi sobre el bandolerisme en el marc de la Fira dels Bandolers d’Alcover.",
+        "avatar": "/assets/avatars/cropped-WhatsApp-Image-2026-07-18-at-09.42.15.jpeg"
+      },
+      "categories": [
+        {
+          "id": 15,
+          "name": "Història de les dones i entitats dissidents",
+          "slug": "historia-dones-dissidencies"
+        }
+      ],
+      "tags": [
+        {
+          "id": 18,
+          "name": "Número 01",
+          "slug": "numero-01"
+        }
+      ],
+      "link": "https://revistarafec.com/dones-bandolers-i-societat-presencia-femenina-en-el-context-del-bandolerisme-catala-xvi-xvii/anna-guerra-cardona/"
+    },
+    {
+      "id": 663,
+      "slug": "la-pobresa-i-lassistencia-als-pobres-a-la-catalunya-baixmedieval-una-mirada-rural",
+      "authorSlug": "joan-busoms-cabanas",
+      "title": "LA POBRESA I L’ASSISTÈNCIA ALS POBRES A LA CATALUNYA BAIXMEDIEVAL. UNA MIRADA RURAL",
+      "excerpt": "En el present escrit, es desitja que el lector conegui, no solament la importància de la pobresa i l’assistència dels pobres en la historiografia de casa nostra, sinó també com les comunitats rurals podien pal·liar els efectes de la pobresa o fins i tot prevenir la seva aparició a la baixa edat mitjana. A través d’un cas concret, Sant Víctor de Dòrria (Toses, Ripollès), pretenem il·lustrar com a través de la solidaritat, una petita comunitat pagesa podia apaivagar els efectes de l’escassetat. Una dinàmica que podia impactar directament a la seva continuïtat en la difícil conjuntura demogràfica de la segona meitat del segle XIV i inics del segle XV.",
+      "date": "2026-07-09T18:55:43",
+      "modified": "2026-07-18T08:18:25",
+      "coverImage": "/assets/covers/cover-la-pobresa-medieval-v3.jpg",
+      "author": {
+        "id": 13,
+        "name": "Joan Busoms Cabanas",
+        "slug": "joan-busoms-cabanas",
+        "description": "Nascut a Berga (Berguedà) l'any 1998, sóc graduat en història a la Universitat de Barcelona (2021), després realitzo el màster en Formació del Professorat de Secundària (2022) en la mateixa universitat. Des de l'any 2020 sóc membre de Civitas Cultura, entitat dinamitzadora d'espais patrimonials romànics del Berguedà. L'any 2023 vaig ser beneficiat d'una beca a l'Arxiu Nacional de Catalunya, on la meva tasca es focalitzava en la descripció de fons medievals i moderns. L'any 2024 m’incorporo com a tècnic d'investigació al departament Geografia, Història i Història de l'Art de la Universitat de Lleida, en el marc del projecte Mortalitas “Crisis de mortalitat al mediterrani nord- occidental, segles XI-XVI: memòria narrativa, registres serials i construcció d'índexs sociodemogràfics”. És en el marc d’aquest projecte que el juliol del 2025 inicio la meva tesi doctoral a la mateixa Universitat de Lleida, amb un contracte predoctoral.",
+        "avatar": "/assets/avatars/9128dd47022b46bdd4d053715984b15e8ab00cb7cc5b33b72e8008e3aa1267d4"
+      },
+      "categories": [
+        {
+          "id": 1,
+          "name": "Miscel·lània",
+          "slug": "miscel-lania"
+        }
+      ],
+      "tags": [
+        {
+          "id": 18,
+          "name": "Número 01",
+          "slug": "numero-01"
+        }
+      ],
+      "link": "https://revistarafec.com/la-pobresa-i-lassistencia-als-pobres-a-la-catalunya-baixmedieval-una-mirada-rural/joan-busoms-cabanas/"
+    },
+    {
+      "id": 640,
+      "slug": "el-cinema-com-a-eina-de-reproduccio-de-les-relacions-de-poder",
+      "authorSlug": "julian",
+      "title": "EL CINEMA COM A EINA DE REPRODUCCIÓ DE LES RELACIONS DE PODER",
+      "excerpt": "Aquest article analitza el cinema, la publicitat audiovisual i la traducció com a espais de reproducció ideològica dins les relacions de poder capitalistes. A partir dels conceptes d’aparells ideològics d’Estat, estructuració i sentit comú, el text mostra com els productes audiovisuals no només entretenen, sinó que contribueixen a naturalitzar valors, desitjos, formes de consum i imaginaris socials. Mitjançant exemples com Grease , Easy Rider i anuncis automobilístics com els de Ford Cougar i Alpine A290, l’article examina com determinats codis culturals són reciclats, traduïts i adaptats per reforçar aspiracions de mobilitat social, consumisme i autoreconeixement dins la cultura de mercat. Finalment, defensa que el cinema i la traducció constitueixen un terreny simbòlic disputat: poden servir a la reproducció del capitalisme, però també obrir possibilitats contrahegemòniques capaces de qüestionar els imaginaris dominants.",
+      "date": "2026-07-03T10:58:43",
+      "modified": "2026-07-03T16:26:01",
+      "coverImage": "/assets/covers/cover-el-cinema-v3.jpg",
+      "author": {
+        "id": 12,
+        "name": "Julián Antón Maciá",
+        "slug": "julian",
+        "description": "Julián Antón Maciá (Callosa de Segura, 1992). Graduat en Estudis Anglesos, Llengua, Literatura i Cultura per la U.N.E.D. i Màster en Traducció Especialitzada per la UVic - UCC especialitzat en Comunicació Audiovisual. Actualment exerceix com a docent d'anglès. El seu camp d'estudi està enfocat en la traductologia i els estudis postcolonials.",
+        "avatar": "/assets/avatars/cropped-WhatsApp-Image-2026-07-03-at-09.48.06-2.jpeg"
+      },
+      "categories": [
+        {
+          "id": 17,
+          "name": "Història cultural",
+          "slug": "historia-cultural"
+        },
+        {
+          "id": 1,
+          "name": "Miscel·lània",
+          "slug": "miscel-lania"
+        }
+      ],
+      "tags": [
+        {
+          "id": 18,
+          "name": "Número 01",
+          "slug": "numero-01"
+        }
+      ],
+      "link": "https://revistarafec.com/el-cinema-com-a-eina-de-reproduccio-de-les-relacions-de-poder/julian/"
+    },
+    {
+      "id": 622,
+      "slug": "noves-formes-desclavituds-modernes-neocolonialisme-extractivisme-i-austeritat",
+      "authorSlug": "uxia",
+      "title": "NOVES FORMES D’ESCLAVITUDS MODERNES: NEOCOLONIALISME, EXTRACTIVISME I AUSTERITAT",
+      "excerpt": "Aquest article analitza el neocolonialisme contemporani com una forma renovada de dependència estructural entre Nord i Sud global. A partir de la relació entre deute extern, plans d'ajustament, austeritat i extractivisme, el text mostra com la sobirania formal dels països descolonitzats queda sovint buidada per mecanismes financers, comercials i institucionals que orienten les seves economies cap a l'exportació de recursos i la subordinació als creditors internacionals. L'article vincula aquesta arquitectura amb el comerç ecològicament desigual, el deute ecològic i la producció de territoris de sacrifici, especialment a Llatinoamérica i en casos com el Delta del Niger. Finalment, defensa que aquestes dinàmiques generen noves formes de servitud i esclavitud moderna, no necessàriament basades en la coerció legal directa, sinó en el deute, la precarització, la destrucció d'economies locals i la impossibilitat material de rebutjar condicions d'explotació extrema.",
+      "date": "2026-06-19T11:07:40",
+      "modified": "2026-06-19T15:56:03",
+      "coverImage": "/assets/covers/cover-noves-formes-esclavitud-v3.jpg",
+      "author": {
+        "id": 11,
+        "name": "Uxia Aguiló Peláez",
+        "slug": "uxia",
+        "description": "Uxia Aguiló Peláez (sa Pobla, Mallorca, 2003) està acabant el grau d’Història, Política i Economia Contemporània a la Universitat Autònoma de Barcelona (2022-2026). El proper curs iniciarà el Màster d’Història Contemporània en aquesta mateixa universitat. La seva àrea de recerca se centra en la configuració de la revolució socialista en un país no industrialitzat: Cuba.",
+        "avatar": "/assets/avatars/cropped-WhatsApp-Image-2026-06-19-at-10.06.09-2.jpeg"
+      },
+      "categories": [
+        {
+          "id": 16,
+          "name": "Perifèries de l’imperialisme",
+          "slug": "periferies-imperialisme"
+        }
+      ],
+      "tags": [
+        {
+          "id": 18,
+          "name": "Número 01",
+          "slug": "numero-01"
+        }
+      ],
+      "link": "https://revistarafec.com/noves-formes-desclavituds-modernes-neocolonialisme-extractivisme-i-austeritat/uxia/"
+    },
+    {
+      "id": 614,
+      "slug": "laltra-cara-del-feixisme-italia-el-colonialisme-africa",
+      "authorSlug": "xavier",
+      "title": "L’ALTRA CARA DEL FEIXISME ITALIÀ: EL COLONIALISME AFRICÀ",
+      "excerpt": "El feixisme com a fenomen global està present dins tots els debats d’avui en dia: la seva arribada al poder, la feixistització de la societat i les institucions, la seva praxi bel·licista i la mateixa gènesi com a moviment totalitari. Tanmateix, si ampliem l’anàlisi més enllà de la metròpoli, s’observen evidències reiterades d’un colonialisme feixista que presenta més continuïtats que ruptures respecte als models colonials anteriors a l’arribada del Partit Nacional Feixista al poder. La institucionalització del règim feixista italià suposà un increment de les pràctiques repressives i de dominació davant les poblacions africanes, resultat de la vocació imperialista i ultranacionalista del règim. Els conflictes bèl·lics i les ocupacions successives van accentuar, tant directament com indirectament, la repressió i el racisme exercits sobre les poblacions africanes, processos que ja s’havien iniciat a finals del segle XIX.",
+      "date": "2026-06-12T10:06:07",
+      "modified": "2026-06-12T10:06:09",
+      "coverImage": "/assets/covers/cover-feixisme-italia-africa-v3.jpg",
+      "author": {
+        "id": 10,
+        "name": "Xavier Seguí Solivellas",
+        "slug": "xavier",
+        "description": "Xavier Seguí Solivellas (2003, Palma) és graduat en Història per la Universitat Autònoma de Barcelona (2021–2025), on es va especialitzar en història contemporània. Els seus interessos de recerca es centren en la història social i política del segle XX.Actualment és professor de Geografia i Història.",
+        "avatar": "/assets/avatars/cropped-cropped-cropped-WhatsApp-Image-2025-12-23-at-18.35.07-edited.jpeg"
+      },
+      "categories": [
+        {
+          "id": 16,
+          "name": "Perifèries de l’imperialisme",
+          "slug": "periferies-imperialisme"
+        }
+      ],
+      "tags": [],
+      "link": "https://revistarafec.com/laltra-cara-del-feixisme-italia-el-colonialisme-africa/xavier/"
+    },
+    {
+      "id": 605,
+      "slug": "sota-vigilancia-vida-quotidiana-experiencies-concentracionaries-i-resistencia-a-les-new-village-de-malaisia-1948-1955",
+      "authorSlug": "joan-cebrian-i-calvo",
+      "title": "SOTA VIGILÀNCIA: VIDA QUOTIDIANA, EXPERIÈNCIES CONCENTRACIONÀRIES I RESISTÈNCIA A LES NEW VILLAGE DE MALÀISIA,   1948-1955",
+      "excerpt": "El present article analitza les New Village creades durant la Malayan Emergency com a dispositius centrals de la contrainsurgència britànica i, alhora, com a espais d’enginyeria social colonial. Centrat en el període 1948-1955, sosté que aquests assentaments no poden interpretar-se únicament com una resposta militar a la insurgència comunista, sinó també com a formes de reordenació espacial orientades a immobilitzar, vigilar i reconstruir socialment una població majoritàriament xinesa considerada políticament sospitosa. A partir d’una perspectiva d’història social, el text examina la reorganització del treball, la mobilitat, el control alimentari, la disciplina administrativa i les institucions socials dins les New Village, tot subratllant el paper actiu de l’espai en la configuració de la vida quotidiana. Finalment, aborda la relació amb la guerrilla comunista i les formes de resistència quotidiana, per tal de mostrar que, fins i tot sota condicions de confinament i vigilància extrema, persistiren pràctiques d’adaptació, ambivalència i insubmissió que matisen les narratives convencionals sobre l’èxit lineal de la contrainsurgència colonial.",
+      "date": "2026-06-05T13:25:18",
+      "modified": "2026-06-05T13:25:19",
+      "coverImage": "/assets/covers/cover-sota-vigilancia-malaisia-v3.jpg",
+      "author": {
+        "id": 9,
+        "name": "Joan Cebrian i Calvo",
+        "slug": "joan-cebrian-i-calvo",
+        "description": "",
+        "avatar": "/assets/avatars/cropped-WhatsApp-Image-2025-12-23-at-18.33.26-edited-1.jpeg"
+      },
+      "categories": [
+        {
+          "id": 16,
+          "name": "Perifèries de l’imperialisme",
+          "slug": "periferies-imperialisme"
+        }
+      ],
+      "tags": [
+        {
+          "id": 18,
+          "name": "Número 01",
+          "slug": "numero-01"
+        }
+      ],
+      "link": "https://revistarafec.com/sota-vigilancia-vida-quotidiana-experiencies-concentracionaries-i-resistencia-a-les-new-village-de-malaisia-1948-1955/joan-cebrian-i-calvo/"
+    },
+    {
+      "id": 594,
+      "slug": "la-concepcio-de-la-pobresa-al-segle-xvi-sacralitzacio-dessacralitzacio-i-assistencia",
+      "authorSlug": "laura-campos",
+      "title": "LA CONCEPCIÓ DE LA POBRESA AL SEGLE XVI. SACRALITZACIÓ, DESSACRALITZACIÓ I ASSISTÈNCIA",
+      "excerpt": "La historiografia d’Època Moderna ha abordat l’estudi de la pobresa i l’assistència des de diferents perspectives, posant l’accent en el procés de dessacralització del pobre al llarg dels segles moderns. El present article analitza l’evolució de la concepció de la pobresa al segle XVI, destacant com, tot i la pervivència del pobre com a instrument de salvació mitjançant l’almoina, s’imposaren nous discursos que estigmatitzaren el pobre com a insalubre o captaire. Enfront de la Reforma protestant, que negà el valor salvífic de les bones obres, el Concili de Trento reafirmà la caritat com a via de salvació, la qual cosa comportà una proliferació de l’assistència a l’Europa catòlica. En aquest context, estudiarem, de forma primerenca, la figura de Diego Pérez de Valdivia i la fundació de la Casa de la Misericòrdia de Barcelona com a exemple paradigmàtic de la institucionalització de la caritat, sustentada en una ideologia que considerava l’assistència al pobre com un manament diví i una obligació cristiana ineludible.",
+      "date": "2026-05-29T14:20:59",
+      "modified": "2026-05-29T14:24:27",
+      "coverImage": "/assets/covers/cover-concepcio-pobresa-xvi-v3.jpg",
+      "author": {
+        "id": 8,
+        "name": "Laura Campos",
+        "slug": "laura-campos",
+        "description": "Laura Campos (2003, Gironella). Grau en Història per la Universitat Autònoma de Barcelona. Màster en Història i identitats en el mediterrani occidental (segles XV-XIX) per la Universitat de Barcelona. Actualment investigant espiritualitat i Contrareforma a la Barcelona del segle XVI.",
+        "avatar": "/assets/avatars/cropped-WhatsApp-Image-2026-05-29-at-09.19.59-1-1.jpeg"
+      },
+      "categories": [
+        {
+          "id": 17,
+          "name": "Història cultural",
+          "slug": "historia-cultural"
+        }
+      ],
+      "tags": [
+        {
+          "id": 18,
+          "name": "Número 01",
+          "slug": "numero-01"
+        }
+      ],
+      "link": "https://revistarafec.com/la-concepcio-de-la-pobresa-al-segle-xvi-sacralitzacio-dessacralitzacio-i-assistencia/laura-campos/"
+    },
+    {
+      "id": 570,
+      "slug": "entrevista-a-marcus-rediker-el-sentit-de-la-historia-des-de-baix",
+      "authorSlug": "rafecadmin",
+      "title": "ENTREVISTA A MARCUS REDIKER: EL SENTIT DE LA HISTÒRIA DES DE BAIX",
+      "excerpt": "Entrevista amb l’historiador nord-americà Marcus Rediker",
+      "date": "2026-05-22T14:56:45",
+      "modified": "2026-05-22T15:14:22",
+      "coverImage": "/assets/covers/cover-entrevista-rediker-v3.jpg",
+      "author": {
+        "id": 1,
+        "name": "rafecadmin",
+        "slug": "rafecadmin",
+        "description": "",
+        "avatar": "/assets/avatars/cropped-WhatsApp-Image-2025-12-16-at-09.31.36.jpeg"
+      },
+      "categories": [
+        {
+          "id": 23,
+          "name": "Entrevistes",
+          "slug": "entrevistes"
+        }
+      ],
+      "tags": [
+        {
+          "id": 18,
+          "name": "Número 01",
+          "slug": "numero-01"
+        }
+      ],
+      "link": "https://revistarafec.com/entrevista-a-marcus-rediker-el-sentit-de-la-historia-des-de-baix/rafecadmin/"
+    }
+  ]
+}

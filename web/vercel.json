@@ -1,0 +1,364 @@
+{
+  "redirects": [
+    {
+      "source": "/contacte-amb-nosaltres",
+      "destination": "/contacte",
+      "permanent": true
+    },
+    {
+      "source": "/contacte-amb-nosaltres/",
+      "destination": "/contacte",
+      "permanent": true
+    },
+    {
+      "source": "/category/entrevistes",
+      "destination": "/seccions/entrevistes",
+      "permanent": true
+    },
+    {
+      "source": "/category/entrevistes/",
+      "destination": "/seccions/entrevistes",
+      "permanent": true
+    },
+    {
+      "source": "/category/historia-cultural",
+      "destination": "/seccions/historia-cultural",
+      "permanent": true
+    },
+    {
+      "source": "/category/historia-cultural/",
+      "destination": "/seccions/historia-cultural",
+      "permanent": true
+    },
+    {
+      "source": "/category/historia-dones-dissidencies",
+      "destination": "/seccions/historia-dones-dissidencies",
+      "permanent": true
+    },
+    {
+      "source": "/category/historia-dones-dissidencies/",
+      "destination": "/seccions/historia-dones-dissidencies",
+      "permanent": true
+    },
+    {
+      "source": "/category/migracions",
+      "destination": "/seccions/migracions",
+      "permanent": true
+    },
+    {
+      "source": "/category/migracions/",
+      "destination": "/seccions/migracions",
+      "permanent": true
+    },
+    {
+      "source": "/category/miscel-lania",
+      "destination": "/seccions/miscel-lania",
+      "permanent": true
+    },
+    {
+      "source": "/category/miscel-lania/",
+      "destination": "/seccions/miscel-lania",
+      "permanent": true
+    },
+    {
+      "source": "/category/periferies-imperialisme",
+      "destination": "/seccions/periferies-imperialisme",
+      "permanent": true
+    },
+    {
+      "source": "/category/periferies-imperialisme/",
+      "destination": "/seccions/periferies-imperialisme",
+      "permanent": true
+    },
+    {
+      "source": "/category/rebellies",
+      "destination": "/seccions/rebellies",
+      "permanent": true
+    },
+    {
+      "source": "/category/rebellies/",
+      "destination": "/seccions/rebellies",
+      "permanent": true
+    },
+    {
+      "source": "/category/ressenyes",
+      "destination": "/seccions/ressenyes",
+      "permanent": true
+    },
+    {
+      "source": "/category/ressenyes/",
+      "destination": "/seccions/ressenyes",
+      "permanent": true
+    },
+    {
+      "source": "/category/violencies",
+      "destination": "/seccions/violencies",
+      "permanent": true
+    },
+    {
+      "source": "/category/violencies/",
+      "destination": "/seccions/violencies",
+      "permanent": true
+    },
+    {
+      "source": "/author/anna-guerra-cardona",
+      "destination": "/autors/anna-guerra-cardona",
+      "permanent": true
+    },
+    {
+      "source": "/author/anna-guerra-cardona/",
+      "destination": "/autors/anna-guerra-cardona",
+      "permanent": true
+    },
+    {
+      "source": "/author/joan-busoms-cabanas",
+      "destination": "/autors/joan-busoms-cabanas",
+      "permanent": true
+    },
+    {
+      "source": "/author/joan-busoms-cabanas/",
+      "destination": "/autors/joan-busoms-cabanas",
+      "permanent": true
+    },
+    {
+      "source": "/author/joan-cebrian-i-calvo",
+      "destination": "/autors/joan-cebrian-i-calvo",
+      "permanent": true
+    },
+    {
+      "source": "/author/joan-cebrian-i-calvo/",
+      "destination": "/autors/joan-cebrian-i-calvo",
+      "permanent": true
+    },
+    {
+      "source": "/author/julian",
+      "destination": "/autors/julian",
+      "permanent": true
+    },
+    {
+      "source": "/author/julian/",
+      "destination": "/autors/julian",
+      "permanent": true
+    },
+    {
+      "source": "/author/laura-campos",
+      "destination": "/autors/laura-campos",
+      "permanent": true
+    },
+    {
+      "source": "/author/laura-campos/",
+      "destination": "/autors/laura-campos",
+      "permanent": true
+    },
+    {
+      "source": "/author/miquel-hernandez-valles",
+      "destination": "/autors/miquel-hernandez-valles",
+      "permanent": true
+    },
+    {
+      "source": "/author/miquel-hernandez-valles/",
+      "destination": "/autors/miquel-hernandez-valles",
+      "permanent": true
+    },
+    {
+      "source": "/author/uxia",
+      "destination": "/autors/uxia",
+      "permanent": true
+    },
+    {
+      "source": "/author/uxia/",
+      "destination": "/autors/uxia",
+      "permanent": true
+    },
+    {
+      "source": "/author/xavier",
+      "destination": "/autors/xavier",
+      "permanent": true
+    },
+    {
+      "source": "/author/xavier/",
+      "destination": "/autors/xavier",
+      "permanent": true
+    },
+    {
+      "source": "/la-tensio-migratoria-explica-la-societat-catalana/miquel-hernandez-valles",
+      "destination": "/articles/la-tensio-migratoria-explica-la-societat-catalana",
+      "permanent": true
+    },
+    {
+      "source": "/la-tensio-migratoria-explica-la-societat-catalana/miquel-hernandez-valles/",
+      "destination": "/articles/la-tensio-migratoria-explica-la-societat-catalana",
+      "permanent": true
+    },
+    {
+      "source": "/la-tensio-migratoria-explica-la-societat-catalana",
+      "destination": "/articles/la-tensio-migratoria-explica-la-societat-catalana",
+      "permanent": true
+    },
+    {
+      "source": "/la-tensio-migratoria-explica-la-societat-catalana/",
+      "destination": "/articles/la-tensio-migratoria-explica-la-societat-catalana",
+      "permanent": true
+    },
+    {
+      "source": "/dones-bandolers-i-societat-presencia-femenina-en-el-context-del-bandolerisme-catala-xvi-xvii/anna-guerra-cardona",
+      "destination": "/articles/dones-bandolers-i-societat-presencia-femenina-en-el-context-del-bandolerisme-catala-xvi-xvii",
+      "permanent": true
+    },
+    {
+      "source": "/dones-bandolers-i-societat-presencia-femenina-en-el-context-del-bandolerisme-catala-xvi-xvii/anna-guerra-cardona/",
+      "destination": "/articles/dones-bandolers-i-societat-presencia-femenina-en-el-context-del-bandolerisme-catala-xvi-xvii",
+      "permanent": true
+    },
+    {
+      "source": "/dones-bandolers-i-societat-presencia-femenina-en-el-context-del-bandolerisme-catala-xvi-xvii",
+      "destination": "/articles/dones-bandolers-i-societat-presencia-femenina-en-el-context-del-bandolerisme-catala-xvi-xvii",
+      "permanent": true
+    },
+    {
+      "source": "/dones-bandolers-i-societat-presencia-femenina-en-el-context-del-bandolerisme-catala-xvi-xvii/",
+      "destination": "/articles/dones-bandolers-i-societat-presencia-femenina-en-el-context-del-bandolerisme-catala-xvi-xvii",
+      "permanent": true
+    },
+    {
+      "source": "/la-pobresa-i-lassistencia-als-pobres-a-la-catalunya-baixmedieval-una-mirada-rural/joan-busoms-cabanas",
+      "destination": "/articles/la-pobresa-i-lassistencia-als-pobres-a-la-catalunya-baixmedieval-una-mirada-rural",
+      "permanent": true
+    },
+    {
+      "source": "/la-pobresa-i-lassistencia-als-pobres-a-la-catalunya-baixmedieval-una-mirada-rural/joan-busoms-cabanas/",
+      "destination": "/articles/la-pobresa-i-lassistencia-als-pobres-a-la-catalunya-baixmedieval-una-mirada-rural",
+      "permanent": true
+    },
+    {
+      "source": "/la-pobresa-i-lassistencia-als-pobres-a-la-catalunya-baixmedieval-una-mirada-rural",
+      "destination": "/articles/la-pobresa-i-lassistencia-als-pobres-a-la-catalunya-baixmedieval-una-mirada-rural",
+      "permanent": true
+    },
+    {
+      "source": "/la-pobresa-i-lassistencia-als-pobres-a-la-catalunya-baixmedieval-una-mirada-rural/",
+      "destination": "/articles/la-pobresa-i-lassistencia-als-pobres-a-la-catalunya-baixmedieval-una-mirada-rural",
+      "permanent": true
+    },
+    {
+      "source": "/el-cinema-com-a-eina-de-reproduccio-de-les-relacions-de-poder/julian",
+      "destination": "/articles/el-cinema-com-a-eina-de-reproduccio-de-les-relacions-de-poder",
+      "permanent": true
+    },
+    {
+      "source": "/el-cinema-com-a-eina-de-reproduccio-de-les-relacions-de-poder/julian/",
+      "destination": "/articles/el-cinema-com-a-eina-de-reproduccio-de-les-relacions-de-poder",
+      "permanent": true
+    },
+    {
+      "source": "/el-cinema-com-a-eina-de-reproduccio-de-les-relacions-de-poder",
+      "destination": "/articles/el-cinema-com-a-eina-de-reproduccio-de-les-relacions-de-poder",
+      "permanent": true
+    },
+    {
+      "source": "/el-cinema-com-a-eina-de-reproduccio-de-les-relacions-de-poder/",
+      "destination": "/articles/el-cinema-com-a-eina-de-reproduccio-de-les-relacions-de-poder",
+      "permanent": true
+    },
+    {
+      "source": "/noves-formes-desclavituds-modernes-neocolonialisme-extractivisme-i-austeritat/uxia",
+      "destination": "/articles/noves-formes-desclavituds-modernes-neocolonialisme-extractivisme-i-austeritat",
+      "permanent": true
+    },
+    {
+      "source": "/noves-formes-desclavituds-modernes-neocolonialisme-extractivisme-i-austeritat/uxia/",
+      "destination": "/articles/noves-formes-desclavituds-modernes-neocolonialisme-extractivisme-i-austeritat",
+      "permanent": true
+    },
+    {
+      "source": "/noves-formes-desclavituds-modernes-neocolonialisme-extractivisme-i-austeritat",
+      "destination": "/articles/noves-formes-desclavituds-modernes-neocolonialisme-extractivisme-i-austeritat",
+      "permanent": true
+    },
+    {
+      "source": "/noves-formes-desclavituds-modernes-neocolonialisme-extractivisme-i-austeritat/",
+      "destination": "/articles/noves-formes-desclavituds-modernes-neocolonialisme-extractivisme-i-austeritat",
+      "permanent": true
+    },
+    {
+      "source": "/laltra-cara-del-feixisme-italia-el-colonialisme-africa/xavier",
+      "destination": "/articles/laltra-cara-del-feixisme-italia-el-colonialisme-africa",
+      "permanent": true
+    },
+    {
+      "source": "/laltra-cara-del-feixisme-italia-el-colonialisme-africa/xavier/",
+      "destination": "/articles/laltra-cara-del-feixisme-italia-el-colonialisme-africa",
+      "permanent": true
+    },
+    {
+      "source": "/laltra-cara-del-feixisme-italia-el-colonialisme-africa",
+      "destination": "/articles/laltra-cara-del-feixisme-italia-el-colonialisme-africa",
+      "permanent": true
+    },
+    {
+      "source": "/laltra-cara-del-feixisme-italia-el-colonialisme-africa/",
+      "destination": "/articles/laltra-cara-del-feixisme-italia-el-colonialisme-africa",
+      "permanent": true
+    },
+    {
+      "source": "/sota-vigilancia-vida-quotidiana-experiencies-concentracionaries-i-resistencia-a-les-new-village-de-malaisia-1948-1955/joan-cebrian-i-calvo",
+      "destination": "/articles/sota-vigilancia-vida-quotidiana-experiencies-concentracionaries-i-resistencia-a-les-new-village-de-malaisia-1948-1955",
+      "permanent": true
+    },
+    {
+      "source": "/sota-vigilancia-vida-quotidiana-experiencies-concentracionaries-i-resistencia-a-les-new-village-de-malaisia-1948-1955/joan-cebrian-i-calvo/",
+      "destination": "/articles/sota-vigilancia-vida-quotidiana-experiencies-concentracionaries-i-resistencia-a-les-new-village-de-malaisia-1948-1955",
+      "permanent": true
+    },
+    {
+      "source": "/sota-vigilancia-vida-quotidiana-experiencies-concentracionaries-i-resistencia-a-les-new-village-de-malaisia-1948-1955",
+      "destination": "/articles/sota-vigilancia-vida-quotidiana-experiencies-concentracionaries-i-resistencia-a-les-new-village-de-malaisia-1948-1955",
+      "permanent": true
+    },
+    {
+      "source": "/sota-vigilancia-vida-quotidiana-experiencies-concentracionaries-i-resistencia-a-les-new-village-de-malaisia-1948-1955/",
+      "destination": "/articles/sota-vigilancia-vida-quotidiana-experiencies-concentracionaries-i-resistencia-a-les-new-village-de-malaisia-1948-1955",
+      "permanent": true
+    },
+    {
+      "source": "/la-concepcio-de-la-pobresa-al-segle-xvi-sacralitzacio-dessacralitzacio-i-assistencia/laura-campos",
+      "destination": "/articles/la-concepcio-de-la-pobresa-al-segle-xvi-sacralitzacio-dessacralitzacio-i-assistencia",
+      "permanent": true
+    },
+    {
+      "source": "/la-concepcio-de-la-pobresa-al-segle-xvi-sacralitzacio-dessacralitzacio-i-assistencia/laura-campos/",
+      "destination": "/articles/la-concepcio-de-la-pobresa-al-segle-xvi-sacralitzacio-dessacralitzacio-i-assistencia",
+      "permanent": true
+    },
+    {
+      "source": "/la-concepcio-de-la-pobresa-al-segle-xvi-sacralitzacio-dessacralitzacio-i-assistencia",
+      "destination": "/articles/la-concepcio-de-la-pobresa-al-segle-xvi-sacralitzacio-dessacralitzacio-i-assistencia",
+      "permanent": true
+    },
+    {
+      "source": "/la-concepcio-de-la-pobresa-al-segle-xvi-sacralitzacio-dessacralitzacio-i-assistencia/",
+      "destination": "/articles/la-concepcio-de-la-pobresa-al-segle-xvi-sacralitzacio-dessacralitzacio-i-assistencia",
+      "permanent": true
+    },
+    {
+      "source": "/entrevista-a-marcus-rediker-el-sentit-de-la-historia-des-de-baix/rafecadmin",
+      "destination": "/articles/entrevista-a-marcus-rediker-el-sentit-de-la-historia-des-de-baix",
+      "permanent": true
+    },
+    {
+      "source": "/entrevista-a-marcus-rediker-el-sentit-de-la-historia-des-de-baix/rafecadmin/",
+      "destination": "/articles/entrevista-a-marcus-rediker-el-sentit-de-la-historia-des-de-baix",
+      "permanent": true
+    },
+    {
+      "source": "/entrevista-a-marcus-rediker-el-sentit-de-la-historia-des-de-baix",
+      "destination": "/articles/entrevista-a-marcus-rediker-el-sentit-de-la-historia-des-de-baix",
+      "permanent": true
+    },
+    {
+      "source": "/entrevista-a-marcus-rediker-el-sentit-de-la-historia-des-de-baix/",
+      "destination": "/articles/entrevista-a-marcus-rediker-el-sentit-de-la-historia-des-de-baix",
+      "permanent": true
+    }
+  ]
+}
